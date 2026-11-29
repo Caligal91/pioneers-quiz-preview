@@ -137,11 +137,13 @@ $('h').textContent=F?`Meet the letter ${L} and the bossy e! Tap me!`:`Meet the l
 let IMAP={};fetch('../games/img/map.json').then(r=>r.json()).catch(()=>({})).then(m=>{IMAP=m;$('wimg').onerror=()=>{$('wimg').onerror=null;$('wimg').src='../games/img/'+(IMAP[W]||W+'.svg')};$('wimg').src=CH+'img/'+W+'.png'});$('wtxt').innerHTML=[...W].map((c,k)=>(c===L||(F&&k===W.length-1&&c==='e'))?'<b>'+c+'</b>':c).join('');
 let n=0,cur=null;const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let AC2=null,AN=null,amp=0;
-function play(src){return new Promise(r=>{if(cur)cur.pause();const a=new Audio(src);cur=a;
+let ENV=null;const ENVC={};
+function getEnv(src){const u=new URL(src,document.baseURI).href;if(!ENVC[u])ENVC[u]=fetch(u).then(r=>r.arrayBuffer()).then(b=>{const c=new (window.AudioContext||window.webkitAudioContext)();return new Promise((ok,no)=>c.decodeAudioData(b,ok,no)).then(buf=>{c.close&&c.close();const d=buf.getChannelData(0),w=Math.floor(buf.sampleRate*0.02),e=[];let m=0;for(let i=0;i+w<=d.length;i+=w){let t=0;for(let j=0;j<w;j++)t+=d[i+j]*d[i+j];const v=Math.sqrt(t/w);e.push(v);if(v>m)m=v}return e.map((v,k)=>Math.max(v,e[k-1]||0,e[k+1]||0)/(m||1))})}).catch(()=>null);return ENVC[u]}
+function play(src){return new Promise(r=>{if(cur)cur.pause();const a=new Audio(src);cur=a;ENV=null;getEnv(src).then(e=>{if(cur===a)ENV=e});
  a.onended=a.onerror=()=>{amp=0;r()};a.play().catch(()=>{amp=0;r()})})}
 const buf=new Uint8Array(512);let tick=0;
-(function loop(){tick++;if(AN&&cur&&!cur.paused){AN.getByteTimeDomainData(buf);let s2=0;for(let i=0;i<buf.length;i++){const x=(buf[i]-128)/128;s2+=x*x}amp=Math.sqrt(s2/buf.length)}else amp=0;
- document.querySelectorAll('.talk .mw, .mw.talking').forEach(m=>{const open=AN?amp>0.045:(tick%8<4);m.classList.toggle('shut',!open)});
+(function loop(){tick++;if(ENV&&cur&&!cur.paused){amp=ENV[Math.floor(cur.currentTime*50)]||0}else amp=0;
+ document.querySelectorAll('.talk .mw, .mw.talking').forEach(m=>{const open=ENV?amp>0.22:(tick%8<4);m.classList.toggle('shut',!open)});
  document.querySelectorAll('.mw.shut').forEach(m=>{if(!m.closest('.talk'))m.classList.remove('shut')});
  requestAnimationFrame(loop)})();
 async function talk(el,src){el.classList.add('talk');await play(src);el.classList.remove('talk')}
