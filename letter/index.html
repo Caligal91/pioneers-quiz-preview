@@ -137,8 +137,7 @@ $('h').textContent=F?`Meet the letter ${L} and the bossy e! Tap me!`:`Meet the l
 let IMAP={};fetch('../games/img/map.json').then(r=>r.json()).catch(()=>({})).then(m=>{IMAP=m;$('wimg').onerror=()=>{$('wimg').onerror=null;$('wimg').src='../games/img/'+(IMAP[W]||W+'.svg')};$('wimg').src=CH+'img/'+W+'.png'});$('wtxt').innerHTML=[...W].map((c,k)=>(c===L||(F&&k===W.length-1&&c==='e'))?'<b>'+c+'</b>':c).join('');
 let n=0,cur=null;const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let AC2=null,AN=null,amp=0;
-function play(src){return new Promise(r=>{if(cur)cur.pause();const a=new Audio();a.crossOrigin='anonymous';a.src=src;cur=a;
- try{if(!src.startsWith('http')){AC2=AC2||new (window.AudioContext||window.webkitAudioContext)();if(AC2.state==='suspended')AC2.resume();if(!AN){AN=AC2.createAnalyser();AN.fftSize=512;AN.connect(AC2.destination)}AC2.createMediaElementSource(a).connect(AN)}}catch(e){}
+function play(src){return new Promise(r=>{if(cur)cur.pause();const a=new Audio(src);cur=a;
  a.onended=a.onerror=()=>{amp=0;r()};a.play().catch(()=>{amp=0;r()})})}
 const buf=new Uint8Array(512);let tick=0;
 (function loop(){tick++;if(AN&&cur&&!cur.paused){AN.getByteTimeDomainData(buf);let s2=0;for(let i=0;i<buf.length;i++){const x=(buf[i]-128)/128;s2+=x*x}amp=Math.sqrt(s2/buf.length)}else amp=0;
