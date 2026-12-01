@@ -156,7 +156,7 @@ function dragger(el,targets,onDrop){let sx,sy,ghost=null,moved=false,hot=null;
  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
 
 let D,LV=0,G,gi,mist,step,total;
-fetch(`data/${SND}.json`,{cache:'no-store'}).then(r=>r.json()).then(async d=>{D=d;(JSON.stringify(d).includes('"to":"from"')||JSON.stringify(d).includes('"to":"dram"'))&&JSON.parse(JSON.stringify(d),function(k,v){if(v&&v.from==='frog'&&v.to==='from'){v.from='dock';v.to='duck'}if(v&&v.from==='drum'&&v.to==='dram'){v.from='jug';v.to='jog'}return v});try{SIDX=await (await fetch('audio/s/index.json',{cache:'no-store'})).json()}catch(e){}
+fetch(`data/${SND}.json`,{cache:'no-store'}).then(r=>r.json()).then(async d=>{D=d;(function f(o){if(o&&typeof o==='object'){if(o.from==='frog'&&o.to==='from'){o.from='dock';o.to='duck'}if(o.from==='drum'&&o.to==='dram'){o.from='jug';o.to='jog'}for(const k in o)f(o[k])}})(d);try{SIDX=await (await fetch('audio/s/index.json',{cache:'no-store'})).json()}catch(e){}
  $('mascot').src=D.mascot;$('htitle').textContent=`${cap(D.sound)} ${D.title||'Games'}`;LV=Math.max(0,D.levels.findIndex(l=>l.id===P.get('l')));home();if(P.get('g'))start(+P.get('g'))});
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 $('mascot').onclick=()=>{const m=$('mascot');m.style.animation='none';void m.offsetWidth;m.style.animation='dn 1s ease';play(D.akey?`audio/welcome-${D.akey}.mp3`:D.letter&&D.letter!=='a'?`audio/welcome-${D.letter}.mp3`:'audio/welcome.mp3')};
