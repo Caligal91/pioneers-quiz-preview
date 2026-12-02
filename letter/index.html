@@ -130,7 +130,7 @@ const LIPS_ALL={
  i:{big:{l:42.5,t:24,w:16.5,h:12,c:'#74c205',c2:'#86d414'},small:{l:43.5,t:17.5,w:14,h:9.5,c:'#a516b8',c2:'#b524c8'}},
  o:{big:{l:43,t:25.5,w:15,h:11,c:'#fbb116',c2:'#fdc02e'},small:{l:43.2,t:52.2,w:14.2,h:9.8,c:'#5fd0c0',c2:'#6adbcb'}},
  u:{big:{l:41.5,t:63.5,w:17,h:12.5,c:'#f4128e',c2:'#fa2a9e'},small:{l:41.9,t:68.2,w:15.3,h:11.8,c:'#2352e6',c2:'#2c5cf0'}}};
-if(L==='e')document.body.classList.add('lc-short');const HASIMG=!!LIPS_ALL[L];const LIPS=LIPS_ALL[L]||{};
+if(L==='e'||L==='i')document.body.classList.add('lc-short');const HASIMG=!!LIPS_ALL[L];const LIPS=LIPS_ALL[L]||{};
 const pic=(w,ch,col)=>{const q=LIPS[w];if(!q)return monster(ch,col);return `<span class="mw"><img src="img/${L}-${w}.png" alt="${ch}"><span class="lip" style="left:${q.l}%;top:${q.t}%;width:${q.w}%;height:${q.h}%;background:radial-gradient(ellipse at 50% 40%,${q.c2},${q.c} 70%)"></span></span>`};
 $('big').innerHTML=pic('big',L.toUpperCase(),COLS.big);$('small').innerHTML=pic('small',L,COLS.small);
 $('h').textContent=F?`Meet the letter ${L} and the bossy e! Tap me!`:`Meet the letter ${L}! Tap me!`;
