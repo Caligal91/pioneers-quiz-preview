@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<base href="https://pioneers-training-quiz.vercel.app/icebreaker/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ice Breaker – Pioneers</title>
+<style>
+@font-face{font-family:Andika;src:url(../fonts/Andika-Regular.ttf)}
+@font-face{font-family:Andika;font-weight:700;src:url(../fonts/Andika-Bold.ttf)}
+:root{--o:#f47817;--t:#68ccd1;--ink:#222230;--bg:#fff8f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Andika,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+.wrap{max-width:1000px;margin:0 auto;padding:14px}
+.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:12px}
+.tabs button{font:inherit;font-weight:700;font-size:20px;border:3px solid var(--ink);background:#fff;border-radius:999px;padding:8px 18px;cursor:pointer}
+.tabs button.on{background:var(--o);border-color:var(--o);color:#fff}
+.panel{display:none}.panel.on{display:block}
+h1{text-align:center;margin:4px 0 10px;font-size:34px}
+/* wheel */
+.wheelbox{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+.wheelwrap{position:relative;width:min(400px,86vw);aspect-ratio:1}
+canvas{width:100%;height:100%;display:block}
+.pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:42px solid var(--ink);filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.spin{position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;border:6px solid #fff;background:var(--o);color:#fff;font:inherit;font-weight:700;font-size:26px;cursor:pointer;box-shadow:0 5px 0 #c85d0b}
+.spin:active{transform:translateY(3px);box-shadow:0 2px 0 #c85d0b}
+.qcard{flex:1 1 320px;max-width:440px;min-height:220px;background:#fff;border:5px solid var(--t);border-radius:28px;padding:22px;font-size:30px;font-weight:700;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.qcard .em{font-size:64px}
+.qcard.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.tip{font-size:15px;color:#777;text-align:center;margin-top:12px}
+.stem{text-align:center;font-size:26px;font-weight:700;margin:6px 0}
+.bag{min-height:96px;background:#fff;border:4px dashed var(--t);border-radius:24px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:24px;font-weight:700;margin:8px 0}
+.bag .chip{display:inline-flex;align-items:center;gap:6px;background:#fff1e6;border:3px solid var(--o);border-radius:999px;padding:4px 14px 4px 6px;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.bag .chip img{width:44px;height:44px;object-fit:contain}
+.bag.hide .chip{filter:blur(12px);opacity:.5}
+.items{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.item{font:inherit;font-weight:700;font-size:20px;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:8px 12px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center;gap:2px}
+.item img{width:70px;height:70px;object-fit:contain}
+.item:active{transform:translateY(3px);box-shadow:none}
+/* two truths */
+.setup{background:#fff;border:3px dashed #c9c9d4;border-radius:20px;padding:14px;margin-bottom:14px}
+.setup h3{margin:0 0 8px;font-size:20px}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.row input[type=text]{flex:1;font:inherit;font-size:18px;padding:8px 12px;border:2px solid #ccd;border-radius:12px}
+.row label{font-size:15px;white-space:nowrap;color:#555}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.btn{font:inherit;font-weight:700;font-size:20px;border:0;border-radius:999px;padding:10px 22px;cursor:pointer;color:#fff;background:var(--o);box-shadow:0 4px 0 #c85d0b}
+.btn.alt{background:var(--t);box-shadow:0 4px 0 #3fa3a8}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.fact{flex:1 1 260px;max-width:310px;min-height:170px;background:#fff;border:5px solid var(--ink);border-radius:24px;padding:18px;font-size:24px;font-weight:700;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.fact:hover{transform:translateY(-4px) rotate(-1deg)}
+.fact.true{background:#e9f9ea;border-color:#3a9d3a}
+.fact.lie{background:#fff1e6;border-color:var(--o)}
+.fact.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.msg{text-align:center;font-size:30px;font-weight:700;min-height:44px;margin:14px 0}
+.conf{position:fixed;top:-20px;font-size:28px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabs"><button id="t3" style="display:none">🏞️ Memory chain</button><button id="t1" class="on">🎡 Spin the Wheel</button><button id="t2">🤥 Two Truths &amp; a Silly Lie</button></div>
+
+  <div class="panel" id="p3">
+    <h1 id="chT">I'm going to the lake…</h1>
+    <div class="stem" id="stem"></div>
+    <div class="bag" id="bag"></div>
+    <div class="btns"><button class="btn alt" id="chSay">🔊 Hear the list</button><button class="btn alt" id="chHide">🙈 Hide the list</button><button class="btn" id="chClr">🔄 Start again</button></div>
+    <p class="tip" id="chTip"></p>
+    <div class="items" id="items"></div>
+  </div>
+  <div class="panel on" id="p1">
+    <h1>Spin the wheel! 🎡</h1>
+    <div class="wheelbox">
+      <div class="wheelwrap"><div class="pointer"></div><canvas id="wh" width="800" height="800"></canvas><button class="spin" id="spin">SPIN</button></div>
+      <div class="qcard" id="q"><div class="em">👋</div><div>Press SPIN to get a question!</div></div>
+    </div>
+    <p class="tip">Tutor: answer the question too, so it feels like a chat. 2–3 minutes, then ask "Are you ready to get into today's session?"</p>
+  </div>
+
+  <div class="panel" id="p2">
+    <h1>Two Truths &amp; a Silly Lie 🤥</h1>
+    <div class="setup" id="setup">
+      <h3>Tutor: type three facts and tick the silly lie (the child can't see this until you press Play).</h3>
+      <div class="row"><input type="text" id="f0" value="I have a pet cat named Whiskers."><label><input type="radio" name="lie" value="0"> lie</label></div>
+      <div class="row"><input type="text" id="f1" value="I can eat a whole watermelon in one go!"><label><input type="radio" name="lie" value="1" checked> lie</label></div>
+      <div class="row"><input type="text" id="f2" value="I love going to the beach."><label><input type="radio" name="lie" value="2"> lie</label></div>
+      <div class="btns"><button class="btn" id="play">▶ Play!</button><button class="btn alt" id="kid">🧒 Child's turn (clear)</button></div>
+    </div>
+    <div id="game" style="display:none">
+      <p style="text-align:center;font-size:22px;margin:0 0 12px">Which one is the <b style="color:var(--o)">silly lie</b>? Tap it!</p>
+      <div class="cards" id="cards"></div>
+      <div class="msg" id="msg"></div>
+      <div class="btns"><button class="btn alt" id="again">✏️ New facts</button></div>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
+function tab(n){[1,2,3].forEach(i=>{$('t'+i).classList.toggle('on',i===n);$('p'+i).classList.toggle('on',i===n)})}
+// ---- sounds
+let ac;function beep(f,d,type='sine',v=.15){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
+function cheer(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.25,'triangle'),i*110));confetti()}
+function confetti(){const em=['🎉','⭐','🎊','✨','🌟'];for(let i=0;i<40;i++){const s=document.createElement('div');s.className='conf';s.textContent=em[i%em.length];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(1.6+Math.random()*1.6)+'s';s.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
+// ---- wheel
+let Q=[
+ [["🌟","What was the best thing that happened today?"],["🌟","What's something new you learned this week?"],["🌟","What makes you feel happy?"]],
+ [["🐉","If you had a pet dragon, what would you call it?"],["🐉","If you could visit space, what would you take?"],["🐉","What would you build in a giant cubby house?"]],
+ [["🍕","What's your favourite food in the whole world?"],["🍕","If you were a chef, what would you cook?"],["🍕","Pizza or pasta? Why?"]],
+ [["🦘","If you could be any animal for a day, what would you be?"],["🦘","Would you rather be a kangaroo or a koala?"],["🦘","Dogs or cats? Why?"]],
+ [["🪄","What would you do with a magic wand?"],["🪄","If you could make one wish, what would it be?"],["🪄","What would your dream birthday party be like?"]],
+ [["🏖️","Beach or pool? Why?"],["🏖️","If you could go anywhere, where would you go?"],["🏖️","What's your favourite thing to do on the weekend?"]],
+ [["🦸","What superpower would you choose?"],["🦸","What's one thing you're really good at?"],["🦸","Who makes you laugh the most?"]],
+ [["🍦","What would your perfect ice cream have in it?"],["🍦","What's your favourite game to play?"],["🍦","What's your favourite book or movie?"]]];
+const COLS=['#f47817','#68ccd1','#7c4dff','#ffc531','#e0457b','#3a9d3a','#ff8c42','#2aa6ad'];
+const EM=['🌟','🐉','🍕','🦘','🪄','🏖️','🦸','🍦'];
+const cv=$('wh'),cx=cv.getContext('2d');let ang=0,spinning=false,last=-1;
+function draw(){const n=8,r=390,c=400;cx.clearRect(0,0,800,800);cx.save();cx.translate(c,c);cx.rotate(ang);
+ for(let i=0;i<n;i++){cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,r,i*2*Math.PI/n,(i+1)*2*Math.PI/n);cx.closePath();cx.fillStyle=COLS[i];cx.fill();cx.lineWidth=8;cx.strokeStyle='#fff';cx.stroke();
+  const a=(i+.5)*2*Math.PI/n;cx.save();cx.rotate(a);cx.translate(r*.66,0);cx.rotate(-a-ang);cx.font='120px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(EM[i],0,8);cx.restore()}
+ cx.restore();cx.beginPath();cx.arc(c,c,r,0,2*Math.PI);cx.lineWidth=12;cx.strokeStyle='#222230';cx.stroke()}
+draw();
+let lastQ='';
+$('spin').onclick=()=>{if(spinning)return;spinning=true;const k=Math.floor(Math.random()*8);let q;do{q=Q[k][Math.floor(Math.random()*Q[k].length)]}while(q[1]===lastQ);lastQ=q[1];
+ const start=ang,seg=2*Math.PI/8,jit=(Math.random()-.5)*seg*.6;let target=-Math.PI/2-(k+.5)*seg+jit;while(target<start+Math.PI*2*5)target+=Math.PI*2;
+ const total=target-start,dur=3800,t0=performance.now();let lastTick=-1;
+ $('q').innerHTML='<div class="em">🤔</div><div>Spinning…</div>';
+ function step(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);ang=start+total*e;draw();
+  const tick=Math.floor(ang/seg);if(tick!==lastTick){lastTick=tick;beep(900,.04,'square',.05)}
+  if(p<1)requestAnimationFrame(step);else{ang=ang%(Math.PI*2);spinning=false;const qc=$('q');qc.classList.remove('pop');void qc.offsetWidth;qc.classList.add('pop');qc.innerHTML='<div class="em">'+q[0]+'</div><div>'+q[1]+'</div>';cheer()}}
+ requestAnimationFrame(step)};
+// ---- two truths
+let lie=1;
+$('play').onclick=()=>{const facts=[0,1,2].map(i=>$('f'+i).value.trim()).filter(Boolean);if(facts.length<3){alert('Type all three facts first');return}
+ lie=+document.querySelector('input[name=lie]:checked').value;const order=[0,1,2].sort(()=>Math.random()-.5);
+ const C=$('cards');C.innerHTML='';$('msg').textContent='';
+ order.forEach(i=>{const d=document.createElement('div');d.className='fact';d.textContent=$('f'+i).value;d.onclick=()=>{if(d.classList.contains('true')||d.classList.contains('lie'))return;
+   if(i===lie){d.classList.add('lie');d.textContent='🤥 '+d.textContent;$('msg').textContent='You got it! That was the silly lie! 🎉';cheer();[...C.children].forEach(x=>{if(!x.classList.contains('lie'))x.classList.add('true')})}
+   else{d.classList.add('true','shake');$('msg').textContent='Nope, that one is TRUE! Try again 😄';beep(220,.25,'sawtooth',.08)}};C.appendChild(d)});
+ $('setup').style.display='none';$('game').style.display='block'};
+$('again').onclick=()=>{$('setup').style.display='block';$('game').style.display='none'};
+$('kid').onclick=()=>{[0,1,2].forEach(i=>$('f'+i).value='');$('f0').placeholder="Child's fact 1";$('f1').placeholder="Child's fact 2";$('f2').placeholder="Child's fact 3";$('f0').focus()};
+// ---- per-lesson ice breaker (?l=<lesson id>): memory chain + themed wheel questions
+const LQ=new URLSearchParams(location.search).get('l');
+const FIXW=new Set(['bat','hat','hammer','ladder','van','cat','pan','ham','hen','sun','beg']);const WA=w=>FIXW.has(w)?'https://caligal91.github.io/pioneers-quiz/games/audio/w/'+w+'.mp3?v=1129':'../games/audio/w/'+w+'.mp3';
+if(LQ)fetch('../lessons/'+LQ+'.json',{cache:'no-store'}).then(r=>r.json()).then(async J=>{const I=J.icebreaker;if(!I)return;
+ if(I.wheel){Q=I.wheel;draw()}
+ if(I.truths){I.truths.forEach((t,i)=>{$('f'+i).value=t});const r=document.querySelectorAll('input[name=lie]');r.forEach(x=>x.checked=(+x.value===I.lie))}
+ if(I.chain){const C=I.chain;let MAP={};try{MAP=await (await fetch('../games/img/map.json')).json()}catch(e){}
+  const IM=w=>'../games/img/'+(MAP[w]||w+'.svg');let chain=[],cur=null;
+  const play=src=>new Promise(r=>{if(cur)cur.pause();cur=new Audio(src);cur.onended=cur.onerror=r;cur.play().catch(r)});
+  $('t3').style.display='';$('chT').textContent=C.title;$('chTip').textContent=C.tip;
+  const stem=()=>$('stem').textContent=chain.length?C.stem+' '+chain.map(x=>x.say).join(', ')+'…':C.stem+'…';
+  const bag=()=>{$('bag').innerHTML=chain.length?chain.map(x=>`<span class="chip"><img src="${IM(x.w)}" alt="">${x.say}</span>`).join(''):'<span style="color:#aaa;font-size:20px">Tap a picture to add it to the bag!</span>';stem()};
+  $('items').innerHTML=C.items.map((x,i)=>`<button class="item" data-i="${i}"><img src="${IM(x.w)}" alt="">${x.say}</button>`).join('');
+  $('items').querySelectorAll('.item').forEach(b=>b.onclick=()=>{const x=C.items[+b.dataset.i];chain.push(x);$('bag').classList.remove('hide');bag();beep(660,.1);play(WA(x.w))});
+  $('chSay').onclick=async()=>{$('bag').classList.remove('hide');for(const x of chain){await play(WA(x.w));await new Promise(r=>setTimeout(r,250))}};
+  $('chHide').onclick=()=>{$('bag').classList.toggle('hide');$('chHide').textContent=$('bag').classList.contains('hide')?'👀 Show the list':'🙈 Hide the list'};
+  $('chClr').onclick=()=>{chain=[];$('bag').classList.remove('hide');$('chHide').textContent='🙈 Hide the list';bag()};
+  bag();tab(3)}});
+</script>
+</body>
+</html>
