@@ -59,6 +59,25 @@ canvas{width:100%;height:100%;display:block}
 .conf{position:fixed;top:-20px;font-size:28px;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 </style>
+<style id="pickcss">
+.ptabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}
+.ptabs button{font:inherit;font-size:20px;font-weight:700;padding:12px 18px;border-radius:30px;border:3px solid var(--o);background:#fff;color:var(--ink);cursor:pointer}
+.ptabs button.on{background:var(--o);color:#fff}
+.ppanel{display:none}.ppanel.on{display:block}
+.ppanel h1{text-align:center;font-size:32px;margin:6px 0}
+.pintro{text-align:center;font-size:21px;margin:0 0 12px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pcard{background:#fff;border:4px solid var(--t);border-radius:22px;padding:10px;text-align:center;cursor:pointer;font:inherit;font-size:20px;font-weight:700;color:var(--ink)}
+.pcard:hover{border-color:var(--o);transform:scale(1.03)}
+.pcard img{width:100%;max-width:150px;aspect-ratio:1;object-fit:contain;display:block;margin:0 auto 6px}
+.pbig{display:none;background:#fff;border:5px solid var(--o);border-radius:28px;padding:18px;text-align:center;margin-top:12px}
+.pbig.on{display:block;animation:popin .35s}
+.pbig img{width:200px;height:200px;object-fit:contain}
+.pbig .nm{font-size:28px;font-weight:700;color:var(--o);margin:4px 0}
+.pbig .qq{font-size:26px;line-height:1.35}
+@keyframes popin{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -147,7 +166,19 @@ $('kid').onclick=()=>{[0,1,2].forEach(i=>$('f'+i).value='');$('f0').placeholder=
 // ---- per-lesson ice breaker (?l=<lesson id>): memory chain + themed wheel questions
 const LQ=new URLSearchParams(location.search).get('l');
 const FIXW=new Set(['bat','hat','hammer','ladder','van','cat','pan','ham','hen','sun','beg']);const WA=w=>FIXW.has(w)?'https://caligal91.github.io/pioneers-quiz/games/audio/w/'+w+'.mp3?v=1129':'../games/audio/w/'+w+'.mp3';
-if(LQ)fetch('../lessons/'+LQ+'.json',{cache:'no-store'}).then(r=>r.json()).then(async J=>{const I=J.icebreaker;if(!I)return;
+if(LQ)fetch(new URL('../lessons/'+LQ+'.json',location.href).href,{cache:'no-store'}).then(r=>r.json()).then(async J=>{const I=J.icebreaker;if(!I)return;
+ if(I.picks){['t1','t2','t3'].forEach(i=>$(i).style.display='none');['p1','p2','p3'].forEach(i=>$(i).classList.remove('on'));
+  const W=document.querySelector('.wrap'),tb=document.createElement('div');tb.className='ptabs';W.insertBefore(tb,W.firstChild.nextSibling||null);
+  const IMG=f=>new URL('img/'+f,location.href.split('?')[0].split('#')[0]).href;let pcur=null;const play=src=>{try{if(pcur)pcur.pause();pcur=new Audio(src);pcur.play().catch(()=>{})}catch(e){}};
+  I.picks.forEach((T,ti)=>{const b=document.createElement('button');b.textContent=T.tab;tb.appendChild(b);
+   const pn=document.createElement('div');pn.className='ppanel';
+   pn.innerHTML=`<h1>${T.title}</h1><p class="pintro">${T.intro}</p><div class="pgrid">${T.cards.map((c,i)=>`<button class="pcard" data-i="${i}"><img src="${IMG(c.img)}" alt="">${c.name}</button>`).join('')}</div><div class="btns" style="margin-top:12px"><button class="btn alt pr">🎲 Pick one for me</button></div><div class="pbig"><img alt=""><div class="nm"></div><div class="qq"></div></div><p class="tip">Tutor: answer the question too, so it feels like a chat. 2–3 minutes, then ask "Are you ready to get into today's session?"</p>`;
+   W.appendChild(pn);const big=pn.querySelector('.pbig');
+   const show=i=>{const c=T.cards[i];big.querySelector('img').src=IMG(c.img);big.querySelector('.nm').textContent=c.name;big.querySelector('.qq').textContent=c.q;big.classList.remove('on');void big.offsetWidth;big.classList.add('on');cheer()};
+   pn.querySelectorAll('.pcard').forEach(x=>x.onclick=()=>show(+x.dataset.i));
+   pn.querySelector('.pr').onclick=()=>show(Math.floor(Math.random()*T.cards.length));
+   b.onclick=()=>{[...tb.children].forEach((x,k)=>x.classList.toggle('on',k===ti));document.querySelectorAll('.ppanel').forEach((x,k)=>x.classList.toggle('on',k===ti))}});
+  tb.children[0].click();return}
  if(I.wheel){Q=I.wheel;draw()}
  if(I.truths){I.truths.forEach((t,i)=>{$('f'+i).value=t});const r=document.querySelectorAll('input[name=lie]');r.forEach(x=>x.checked=(+x.value===I.lie))}
  if(I.chain){const C=I.chain;let MAP={};try{MAP=await (await fetch('../games/img/map.json')).json()}catch(e){}

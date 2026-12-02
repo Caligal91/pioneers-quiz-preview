@@ -162,164 +162,118 @@
  "next": "short-o",
  "nextStory": "Tim and the Big Pig",
  "icebreaker": {
-  "chain": {
-   "title": "I'm going shopping…",
-   "stem": "I'm going shopping and I'm buying",
-   "tip": "Tutor starts: \"I'm going shopping and I'm buying a pin.\" Tap the picture, then the child repeats the whole list and adds one more. Use 🙈 Hide the list to make it a real memory challenge, and 👀 to check. Keep it light and let the child win the last round!",
-   "items": [
-    {
-     "w": "pin",
-     "say": "a pin"
-    },
-    {
-     "w": "pig",
-     "say": "a toy pig"
-    },
-    {
-     "w": "fish",
-     "say": "a fish"
-    },
-    {
-     "w": "bin",
-     "say": "a bin"
-    },
-    {
-     "w": "ship",
-     "say": "a toy ship"
-    },
-    {
-     "w": "milk",
-     "say": "some milk"
-    },
-    {
-     "w": "brick",
-     "say": "a brick"
-    },
-    {
-     "w": "chick",
-     "say": "a baby chick"
-    }
-   ]
-  },
-  "wheel": [
-   [
-    [
-     "🐷",
-     "If you had a pet pig, what would you name it?"
-    ],
-    [
-     "🐷",
-     "Can you make up a silly sentence about it with the word “pig”?"
-    ],
-    [
-     "🐷",
-     "Tell me three words that describe it!"
+  "picks": [
+   {
+    "tab": "🏰 Pick a character",
+    "title": "Who would you pick?",
+    "intro": "Tap a character, or let me choose for you!",
+    "cards": [
+     {
+      "img": "ib-lion.png",
+      "name": "Simba",
+      "q": "Which animal would you love to have as your best friend?"
+     },
+     {
+      "img": "ib-snowman.png",
+      "name": "Olaf",
+      "q": "If you could build a snowman that came alive, what would you call him?"
+     },
+     {
+      "img": "ib-cowboy.png",
+      "name": "Woody",
+      "q": "Which of your toys would you bring to life for a day?"
+     },
+     {
+      "img": "ib-mermaid.png",
+      "name": "Ariel",
+      "q": "Would you rather live under the sea or on land? Why?"
+     },
+     {
+      "img": "ib-genie.png",
+      "name": "Magic lamp",
+      "q": "If a magic lamp gave you three wishes, what would you wish for first?"
+     },
+     {
+      "img": "ib-island.png",
+      "name": "Princess",
+      "q": "If you were a princess or a prince for a day, what is the first thing you would do?"
+     }
     ]
-   ],
-   [
-    [
-     "🐟",
-     "What is your favourite kind of fish?"
-    ],
-    [
-     "🐟",
-     "Can you make up a silly sentence about it with the word “fish”?"
-    ],
-    [
-     "🐟",
-     "Tell me three words that describe it!"
+   },
+   {
+    "tab": "🦸 Pick a superpower",
+    "title": "Which superpower would you choose?",
+    "intro": "Tap a power, or let me choose for you!",
+    "cards": [
+     {
+      "img": "sp-fly.png",
+      "name": "Flying",
+      "q": "Where would you fly to first?"
+     },
+     {
+      "img": "sp-invisible.png",
+      "name": "Invisible",
+      "q": "What would you do if you were invisible for one hour?"
+     },
+     {
+      "img": "sp-speed.png",
+      "name": "Super speed",
+      "q": "What would you race against?"
+     },
+     {
+      "img": "sp-animals.png",
+      "name": "Talk to animals",
+      "q": "Which animal would you talk to first? What would you ask?"
+     },
+     {
+      "img": "sp-freeze.png",
+      "name": "Freeze time",
+      "q": "What would you do while everyone else was frozen?"
+     },
+     {
+      "img": "sp-strong.png",
+      "name": "Super strong",
+      "q": "What would you lift or build with your super strength?"
+     }
     ]
-   ],
-   [
-    [
-     "🚢",
-     "Where would you sail on a ship?"
-    ],
-    [
-     "🚢",
-     "Can you make up a silly sentence about it with the word “ship”?"
-    ],
-    [
-     "🚢",
-     "Tell me three words that describe it!"
+   },
+   {
+    "tab": "🏖️ Dream holiday",
+    "title": "Where is your dream holiday?",
+    "intro": "Tap a place, or let me choose for you!",
+    "cards": [
+     {
+      "img": "hol-beach.png",
+      "name": "Tropical beach",
+      "q": "What is the first thing you would do on the sand?"
+     },
+     {
+      "img": "hol-snow.png",
+      "name": "Snow trip",
+      "q": "Would you build a snowman, go sledding or have a snowball fight?"
+     },
+     {
+      "img": "hol-park.png",
+      "name": "Theme park",
+      "q": "Which ride would you go on first?"
+     },
+     {
+      "img": "hol-safari.png",
+      "name": "Safari",
+      "q": "Which animal would you most love to see?"
+     },
+     {
+      "img": "hol-space.png",
+      "name": "Space trip",
+      "q": "Which planet would you visit, and what would you pack?"
+     },
+     {
+      "img": "hol-camping.png",
+      "name": "Camping",
+      "q": "What would you cook over the campfire?"
+     }
     ]
-   ],
-   [
-    [
-     "🥛",
-     "Do you like milk? What else do you like to drink?"
-    ],
-    [
-     "🥛",
-     "Can you make up a silly sentence about it with the word “milk”?"
-    ],
-    [
-     "🥛",
-     "Tell me three words that describe it!"
-    ]
-   ],
-   [
-    [
-     "🧱",
-     "What would you build with bricks?"
-    ],
-    [
-     "🧱",
-     "Can you make up a silly sentence about it with the word “brick”?"
-    ],
-    [
-     "🧱",
-     "Tell me three words that describe it!"
-    ]
-   ],
-   [
-    [
-     "🐥",
-     "What would you do if you found a baby chick?"
-    ],
-    [
-     "🐥",
-     "Can you make up a silly sentence about it with the word “chick”?"
-    ],
-    [
-     "🐥",
-     "Tell me three words that describe it!"
-    ]
-   ],
-   [
-    [
-     "🗑️",
-     "What is the silliest thing you have seen in a bin?"
-    ],
-    [
-     "🗑️",
-     "Can you make up a silly sentence about it with the word “bin”?"
-    ],
-    [
-     "🗑️",
-     "Tell me three words that describe it!"
-    ]
-   ],
-   [
-    [
-     "📌",
-     "What would you pin on your bedroom wall?"
-    ],
-    [
-     "📌",
-     "Can you make up a silly sentence about it with the word “pin”?"
-    ],
-    [
-     "📌",
-     "Tell me three words that describe it!"
-    ]
-   ]
-  ],
-  "truths": [
-   "I have a pet fish.",
-   "I once found a pig in my bin!",
-   "I like to drink milk."
-  ],
-  "lie": 1
+   }
+  ]
  }
 }
