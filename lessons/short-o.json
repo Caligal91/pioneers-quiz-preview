@@ -1,0 +1,325 @@
+{
+ "sound": "short o",
+ "letter": "o",
+ "words": [
+  "dog",
+  "top",
+  "pot",
+  "box",
+  "jog",
+  "dot"
+ ],
+ "sentences": [
+  "My dog wags her tail when I get home.",
+  "It is cold, so I put on my warm top.",
+  "Mum cooked the soup in a big pot.",
+  "Put your toys back in the box.",
+  "Dad likes to jog around the park.",
+  "The ladybird has a black dot on its back."
+ ],
+ "example": "dog",
+ "hunt": {
+  "yes": [
+   "dog",
+   "box",
+   "fox",
+   "sock",
+   "clock",
+   "frog",
+   "mop",
+   "lock",
+   "pot",
+   "octopus"
+  ],
+  "no": {
+   "cat": "short a",
+   "bed": "short e",
+   "pig": "short i",
+   "sun": "short u",
+   "rope": "long o: it says its name!",
+   "boat": "long o: it says its name!",
+   "egg": "short e",
+   "duck": "short u",
+   "hat": "short a",
+   "fish": "short i"
+  }
+ },
+ "homehunt": [
+  "sock",
+  "box",
+  "clock",
+  "pot",
+  "mop"
+ ],
+ "learnt": [
+  "the short o sound",
+  "o says /o/ like in octopus",
+  "dog, top, pot, box, jog, dot",
+  "short a or short o?"
+ ],
+ "contrast": {
+  "a": "a",
+  "b": "o",
+  "amouth": "jaw open, wide flat mouth",
+  "bmouth": "jaw open, lips a little round",
+  "pairs": [
+   [
+    "hat",
+    "hot"
+   ],
+   [
+    "sack",
+    "sock"
+   ],
+   [
+    "map",
+    "mop"
+   ],
+   [
+    "cat",
+    "cot"
+   ],
+   [
+    "pat",
+    "pot"
+   ]
+  ],
+  "listen": [
+   "hot",
+   "hat",
+   "top",
+   "tap",
+   "sock",
+   "sack",
+   "pot",
+   "pat",
+   "rock",
+   "rack"
+  ],
+  "read": [
+   [
+    "map",
+    "mop"
+   ],
+   [
+    "cat",
+    "cot"
+   ],
+   [
+    "an",
+    "on"
+   ],
+   [
+    "last",
+    "lost"
+   ],
+   [
+    "sack",
+    "sock"
+   ]
+  ]
+ },
+ "books": [
+  [
+   "A",
+   "the-fox-in-the-box",
+   "The Fox in the Box",
+   "Emerging"
+  ],
+  [
+   "B",
+   "jog-dog-jog",
+   "Jog, Dog, Jog!",
+   "Emerging"
+  ],
+  [
+   "C",
+   "the-frog-in-the-pond",
+   "The Frog in the Pond",
+   "Consolidating"
+  ],
+  [
+   "D",
+   "lost-at-the-shops",
+   "Lost at the Shops",
+   "Consolidating"
+  ],
+  [
+   "E",
+   "the-box-robot",
+   "The Box Robot",
+   "Extending"
+  ],
+  [
+   "F",
+   "ollies-rocket",
+   "Ollie's Rocket",
+   "Extending"
+  ]
+ ],
+ "id": "short-o",
+ "prev": "short-i",
+ "next": "short-u",
+ "nextStory": "The Fox in the Box",
+ "icebreaker": {
+  "chain": {
+   "title": "I'm going to the pond…",
+   "stem": "I'm going to the pond and I'm taking",
+   "tip": "Tutor starts: \"I'm going to the pond and I'm taking a frog.\" Tap the picture, then the child repeats the whole list and adds one more. Use 🙈 Hide the list to make it a real memory challenge, and 👀 to check. Keep it light and let the child win the last round!",
+   "items": [
+    {
+     "w": "frog",
+     "say": "a frog"
+    },
+    {
+     "w": "dog",
+     "say": "a dog"
+    },
+    {
+     "w": "rock",
+     "say": "a rock"
+    },
+    {
+     "w": "pot",
+     "say": "a pot"
+    },
+    {
+     "w": "mop",
+     "say": "a mop"
+    },
+    {
+     "w": "box",
+     "say": "a box"
+    },
+    {
+     "w": "clock",
+     "say": "a clock"
+    },
+    {
+     "w": "sock",
+     "say": "a sock"
+    }
+   ]
+  },
+  "wheel": [
+   [
+    [
+     "🐸",
+     "If you had a pet frog, what would you name it?"
+    ],
+    [
+     "🐸",
+     "Can you make up a silly sentence about it with the word “frog”?"
+    ],
+    [
+     "🐸",
+     "Tell me three words that describe it!"
+    ]
+   ],
+   [
+    [
+     "🐶",
+     "If you had a dog, what would you name it?"
+    ],
+    [
+     "🐶",
+     "Can you make up a silly sentence about it with the word “dog”?"
+    ],
+    [
+     "🐶",
+     "Tell me three words that describe it!"
+    ]
+   ],
+   [
+    [
+     "🪨",
+     "What is the coolest rock you have ever found?"
+    ],
+    [
+     "🪨",
+     "Can you make up a silly sentence about it with the word “rock”?"
+    ],
+    [
+     "🪨",
+     "Tell me three words that describe it!"
+    ]
+   ],
+   [
+    [
+     "🍲",
+     "What would you cook in a big pot?"
+    ],
+    [
+     "🍲",
+     "Can you make up a silly sentence about it with the word “pot”?"
+    ],
+    [
+     "🍲",
+     "Tell me three words that describe it!"
+    ]
+   ],
+   [
+    [
+     "🧹",
+     "Who mops the floor at your house?"
+    ],
+    [
+     "🧹",
+     "Can you make up a silly sentence about it with the word “mop”?"
+    ],
+    [
+     "🧹",
+     "Tell me three words that describe it!"
+    ]
+   ],
+   [
+    [
+     "📦",
+     "What would you put in a great big box?"
+    ],
+    [
+     "📦",
+     "Can you make up a silly sentence about it with the word “box”?"
+    ],
+    [
+     "📦",
+     "Tell me three words that describe it!"
+    ]
+   ],
+   [
+    [
+     "🕐",
+     "What is your favourite time of the day?"
+    ],
+    [
+     "🕐",
+     "Can you make up a silly sentence about it with the word “clock”?"
+    ],
+    [
+     "🕐",
+     "Tell me three words that describe it!"
+    ]
+   ],
+   [
+    [
+     "🧦",
+     "What colour socks are you wearing today?"
+    ],
+    [
+     "🧦",
+     "Can you make up a silly sentence about it with the word “sock”?"
+    ],
+    [
+     "🧦",
+     "Tell me three words that describe it!"
+    ]
+   ]
+  ],
+  "truths": [
+   "I have a pet dog.",
+   "I once found a frog in my sock!",
+   "I like to cook in a big pot."
+  ],
+  "lie": 1
+ }
+}
