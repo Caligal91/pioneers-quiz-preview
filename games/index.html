@@ -279,7 +279,7 @@ function finish(){balT.forEach(clearTimeout);balT=[];const L=D.levels[LV];const 
  $('bar').style.width='100%';confetti();[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.2),k*110));play('audio/done.mp3');
  $('again').onclick=()=>start(gi);$('more').onclick=home}
 /* which words have pictures */
-fetch('img/map.json').then(r=>r.json()).then(m=>{IMAP=m;Object.keys(m).forEach(w=>HASIMG.add(w));{NEWIMG.forEach(w=>{IMAP[w]=NEWIMGBASE+w+'.png?v=1208';HASIMG.add(w)})}LOCALIMG.forEach(w=>{IMAP[w]='https://caligal91.github.io/pioneers-quiz/games/img/'+w+'.svg?v=1128s';HASIMG.add(w)})}).catch(()=>{});
+fetch('img/map.json').then(r=>r.json()).then(m=>{IMAP=m;Object.keys(m).forEach(w=>HASIMG.add(w));{NEWIMG.forEach(w=>{IMAP[w]=NEWIMGBASE+w+'.png?v=sock1';HASIMG.add(w)})}LOCALIMG.forEach(w=>{IMAP[w]='https://caligal91.github.io/pioneers-quiz/games/img/'+w+'.svg?v=1128s';HASIMG.add(w)})}).catch(()=>{});
 </script>
 </body>
 </html>
