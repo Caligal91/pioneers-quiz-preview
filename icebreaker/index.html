@@ -187,8 +187,8 @@ if(LQ)fetch(new URL('../lessons/'+LQ+'.json',location.href).href,{cache:'no-stor
   const stem=()=>$('stem').textContent=chain.length?C.stem+' '+chain.map(x=>x.say).join(', ')+'…':C.stem+'…';
   const bag=()=>{$('bag').innerHTML=chain.length?chain.map(x=>`<span class="chip"><img src="${IM(x.w)}" alt="">${x.say}</span>`).join(''):'<span style="color:#aaa;font-size:20px">Tap a picture to add it to the bag!</span>';stem()};
   $('items').innerHTML=C.items.map((x,i)=>`<button class="item" data-i="${i}"><img src="${IM(x.w)}" alt="">${x.say}</button>`).join('');
-  $('items').querySelectorAll('.item').forEach(b=>b.onclick=()=>{const x=C.items[+b.dataset.i];chain.push(x);$('bag').classList.remove('hide');bag();beep(660,.1);play(WA(x.w))});
-  $('chSay').onclick=async()=>{$('bag').classList.remove('hide');for(const x of chain){await play(WA(x.w));await new Promise(r=>setTimeout(r,250))}};
+  $('items').querySelectorAll('.item').forEach(b=>b.onclick=()=>{const x=C.items[+b.dataset.i];chain.push(x);$('bag').classList.remove('hide');bag();beep(660,.1);play(WA(x.a||x.w))});
+  $('chSay').onclick=async()=>{$('bag').classList.remove('hide');for(const x of chain){await play(WA(x.a||x.w));await new Promise(r=>setTimeout(r,250))}};
   $('chHide').onclick=()=>{$('bag').classList.toggle('hide');$('chHide').textContent=$('bag').classList.contains('hide')?'👀 Show the list':'🙈 Hide the list'};
   $('chClr').onclick=()=>{chain=[];$('bag').classList.remove('hide');$('chHide').textContent='🙈 Hide the list';bag()};
   bag();tab(3)}});
