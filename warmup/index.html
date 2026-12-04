@@ -70,7 +70,8 @@ function finish(){clearInterval(tick);const secs=(performance.now()-t0)/1000;$('
  if(prev&&secs<prev)$('best').textContent=`New record! That's ${(prev-secs).toFixed(1)} s faster than last time 🏆`;else if(prev)$('best').textContent=`Your best is ${prev.toFixed(1)} s. Want another go?`;else $('best').textContent='';
  if(!prev||secs<prev)sessionStorage.setItem(k,secs.toFixed(1));
  [523,659,784,1047].forEach((f,n)=>setTimeout(()=>beep(f,.25),n*110));confetti()}
-function hear(){const L=order[i];const id=IDS[L]||L;new Audio(WORDS?'../games/audio/w/'+L.toLowerCase()+'.mp3':CH+id+'.mp3').play().catch(()=>{})}
+const FIXW=new Set(['bat','hat','hammer','ladder','van','cat','pan','ham','hen','sun','beg','pot']);const WA=w=>FIXW.has(w)?'https://caligal91.github.io/pioneers-quiz/games/audio/w/'+w+'.mp3?v=1129':'https://pioneers-training-quiz.vercel.app/games/audio/w/'+w+'.mp3';
+function hear(){const L=order[i];const id=IDS[L]||L;new Audio(WORDS?WA(L.toLowerCase()):CH+id+'.mp3').play().catch(()=>{})}
 $('go').onclick=start;$('again').onclick=start;$('got').onclick=got;$('hear').onclick=hear;
 document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();got()}});
 window.addEventListener('resize',move);
