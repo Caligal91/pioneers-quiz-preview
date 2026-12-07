@@ -1,0 +1,500 @@
+{
+ "id": "long-a-ae",
+ "sound": "long a",
+ "letter": "a",
+ "big": "a_e",
+ "pure": "g-long-a.mp3",
+ "akey": "longa",
+ "split": true,
+ "words": [
+  "rake",
+  "late",
+  "cave",
+  "cake",
+  "game",
+  "tape"
+ ],
+ "sentences": [
+  "Dad asked me to rake up the leaves.",
+  "Hurry up or we will be late for school!",
+  "We found a little cave in the rocks at the beach.",
+  "We had chocolate cake at my birthday party.",
+  "We played a game of cricket in the backyard.",
+  "I used sticky tape to wrap the present."
+ ],
+ "example": "cake",
+ "exampleHtml": "c<b>a</b>k<b>e</b>",
+ "hunt": {
+  "yes": [
+   "cake",
+   "snake",
+   "game",
+   "plate",
+   "cave",
+   "wave",
+   "lake",
+   "skate",
+   "grapes",
+   "vase",
+   "rake",
+   "tape",
+   "plane"
+  ],
+  "no": {
+   "cat": "short a",
+   "hat": "short a",
+   "map": "short a",
+   "bag": "short a",
+   "pig": "short i",
+   "sun": "short u",
+   "bed": "short e",
+   "dog": "short o",
+   "fish": "short i",
+   "duck": "short u"
+  }
+ },
+ "homehunt": [
+  "cake",
+  "game",
+  "plate",
+  "snake",
+  "vase"
+ ],
+ "learnt": [
+  "the long a sound",
+  "a bossy e makes the a say its name: a_e",
+  "rake, late, cave, cake, game, tape",
+  "short a or long a? (cap → cape)"
+ ],
+ "contrast": {
+  "a": "a",
+  "b": "a_e",
+  "aLabel": "a",
+  "bLabel": "a_e",
+  "aName": "short a",
+  "bName": "long a",
+  "split": true,
+  "aSound": "../vowels/g-short-a.mp3",
+  "bSound": "../vowels/g-long-a.mp3",
+  "amouth": "big open mouth, like at the dentist",
+  "bmouth": "starts open, then slides into a smile: ay",
+  "note": "Tap a word to hear it. Only one letter is added, the bossy e, and it changes the whole word!",
+  "pairs": [
+   [
+    "cap",
+    "cape"
+   ],
+   [
+    "tap",
+    "tape"
+   ],
+   [
+    "can",
+    "cane"
+   ],
+   [
+    "mad",
+    "made"
+   ],
+   [
+    "hat",
+    "hate"
+   ]
+  ],
+  "listen": [
+   "cap",
+   "cape",
+   "tap",
+   "tape",
+   "mad",
+   "made",
+   "hat",
+   "hate",
+   "can",
+   "cane"
+  ],
+  "read": [
+   [
+    "sam",
+    "same"
+   ],
+   [
+    "at",
+    "ate"
+   ],
+   [
+    "pal",
+    "pale"
+   ],
+   [
+    "mad",
+    "made"
+   ],
+   [
+    "plan",
+    "plane"
+   ]
+  ]
+ },
+ "books": [
+  [
+   "A",
+   "jake-and-the-cake",
+   "Jake and the Cake",
+   "Emerging"
+  ],
+  [
+   "B",
+   "jane-is-late",
+   "Jane Is Late",
+   "Emerging"
+  ],
+  [
+   "C",
+   "kate-and-the-snake",
+   "Kate and the Snake",
+   "Consolidating"
+  ],
+  [
+   "D",
+   "cape-kid",
+   "Cape Kid",
+   "Consolidating"
+  ],
+  [
+   "E",
+   "jade-s-bake-sale",
+   "Jade's Bake Sale",
+   "Extending"
+  ],
+  [
+   "F",
+   "dave-and-the-big-wave",
+   "Dave and the Big Wave",
+   "Extending"
+  ]
+ ],
+ "icebreaker": {
+  "chain": {
+   "title": "I'm going to the lake…",
+   "stem": "I'm going to the lake and I'm taking",
+   "tip": "Tutor starts: \"I'm going to the lake and I'm taking a cake.\" Tap the picture, then the child repeats the whole list and adds one more. Use 🙈 Hide the list to make it a real memory challenge, and 👀 to check. Keep it light and let the child win the last round!",
+   "items": [
+    {
+     "w": "cake",
+     "say": "a cake"
+    },
+    {
+     "w": "game",
+     "say": "a game"
+    },
+    {
+     "w": "plate",
+     "say": "a plate"
+    },
+    {
+     "w": "cape",
+     "say": "a cape"
+    },
+    {
+     "w": "grapes",
+     "say": "some grapes"
+    },
+    {
+     "w": "vase",
+     "say": "a vase"
+    },
+    {
+     "w": "skate",
+     "say": "a skate"
+    },
+    {
+     "w": "rake",
+     "say": "a rake"
+    }
+   ]
+  },
+  "wheel": [
+   [
+    [
+     "🎂",
+     "What's your favourite kind of cake?"
+    ],
+    [
+     "🎂",
+     "What would your dream birthday cake look like?"
+    ],
+    [
+     "🎂",
+     "If you baked a cake for a friend, what would you put on top?"
+    ]
+   ],
+   [
+    [
+     "🎮",
+     "What's your favourite game to play?"
+    ],
+    [
+     "🎮",
+     "If you could invent a new game, what would it be called?"
+    ],
+    [
+     "🎮",
+     "Board game, video game or backyard game? Why?"
+    ]
+   ],
+   [
+    [
+     "🏞️",
+     "Would you rather swim in a lake or in the sea?"
+    ],
+    [
+     "🏞️",
+     "What would you do at a lake all day?"
+    ],
+    [
+     "🏞️",
+     "What animals might you spot at a lake?"
+    ]
+   ],
+   [
+    [
+     "🦸",
+     "If you had a superhero cape, what power would it give you?"
+    ],
+    [
+     "🦸",
+     "What would you name your superhero self?"
+    ],
+    [
+     "🦸",
+     "What's the bravest thing you've ever done?"
+    ]
+   ],
+   [
+    [
+     "🌊",
+     "Have you ever jumped over waves at the beach?"
+    ],
+    [
+     "🌊",
+     "What do you love most about the beach?"
+    ],
+    [
+     "🌊",
+     "What would you build on the sand?"
+    ]
+   ],
+   [
+    [
+     "⛸️",
+     "Have you ever been skating? Would you like to try?"
+    ],
+    [
+     "⛸️",
+     "What's a sport you'd love to get really good at?"
+    ],
+    [
+     "⛸️",
+     "What's your favourite thing to do outside?"
+    ]
+   ],
+   [
+    [
+     "🕳️",
+     "If you found a secret cave, what would you hope to find inside?"
+    ],
+    [
+     "🕳️",
+     "Would you explore a cave with a torch? Why or why not?"
+    ],
+    [
+     "🕳️",
+     "What would you take on a cave adventure?"
+    ]
+   ],
+   [
+    [
+     "🏷️",
+     "Do you know the story behind your name?"
+    ],
+    [
+     "🏷️",
+     "If you could pick a new name for a day, what would it be?"
+    ],
+    [
+     "🏷️",
+     "What's a name you think is really cool?"
+    ]
+   ]
+  ],
+  "truths": [
+   "I baked a cake all by myself.",
+   "I once found a giant cave full of gold!",
+   "I love playing games with my family."
+  ],
+  "lie": 1
+ },
+ "prev": "short-u",
+ "next": null,
+ "nextStory": "Jake and the Cake",
+ "letterOpts": [
+  "i_e",
+  "a_e",
+  "o_e"
+ ],
+ "guide": {
+  "nonwords": [
+   "zake",
+   "fape",
+   "vame"
+  ],
+  "dictWords": [
+   "cake",
+   "game",
+   "tape"
+  ],
+  "dictSentence": "The cake is in the cave.",
+  "tricky": [
+   "the",
+   "is",
+   "in"
+  ],
+  "pa": [
+   "/r/ /ay/ /k/ → rake",
+   "/l/ /ay/ /t/ → late",
+   "/c/ /ay/ /v/ → cave"
+  ],
+  "mouth": "starts open, then slides into a smile: ay",
+  "keyword": "cake",
+  "common": "Reading a_e words as short a (cap/cape), or leaving the e off the end when spelling. Point to the silent e at the end of the word: the bossy e makes the a say its name.",
+  "endResult": [
+   "read and spell the 6 long a words (rake, late, cave, cake, game, tape)",
+   "find a_e in any decodable reader",
+   "tell short a from long a (cap/cape)",
+   "All 6 words spelt right in the Post-Spelling Challenge means ready for the next lesson."
+  ],
+  "sessions": [
+   {
+    "n": 1,
+    "title": "Pre-Spelling Challenge and meet the sound",
+    "job": "Test first. Meet the sound. Teach the first 3 words.",
+    "open": [
+     "spelling",
+     "icebreaker",
+     "warmup",
+     "letter",
+     "hunt",
+     "wordlab:rake",
+     "wordlab:late",
+     "wordlab:cave"
+    ],
+    "check": [
+     "Pre-Spelling scores written down (give no feedback)",
+     "Child says the long a sound and the keyword cake",
+     "Child finds a_e words and says the bossy e makes the a say its name",
+     "Done the 6 small steps on rake, late and cave"
+    ],
+    "up": "Anything unfinished carries through to the next session. Give Week 1 homework once the words have been taught."
+   },
+   {
+    "n": 2,
+    "title": "Activities",
+    "job": "Do the lesson activities. Words not finished in Session 1? Finish them first (cake, game and tape are linked below).",
+    "open": [
+     "warmup",
+     "wordlab:cake",
+     "wordlab:game",
+     "wordlab:tape",
+     "contrast",
+     "g:emerging:Picture Match",
+     "g:emerging:Sound Sort",
+     "g:emerging:Rhyme Balloons"
+    ],
+    "check": [
+     "All 6 words done with the 6 small steps",
+     "Child can tell cap from cape by ear",
+     "3 to 5 activities done across the lesson. Long ones can wait for the next session."
+    ],
+    "up": "Anything unfinished carries through to the next session. Activities felt hard? Repeat them with different games."
+   },
+   {
+    "n": 3,
+    "title": "Decodables",
+    "job": "Up to 2 decodable readers. Finish reader 1 before reader 2.",
+    "open": [
+     "warmup",
+     "book:A",
+     "book:B"
+    ],
+    "check": [
+     "Read 1: the child reads the whole reader aloud. Don't stop to find the sound.",
+     "Read 2: go sentence by sentence. The child finds the a_e words and you highlight them. (From Level 2 up. Level 1 prints the a_e in red.)",
+     "Ideally the child does both readers.",
+     "Very reluctant reader, and one reader takes lots of energy? It is your call to move to the next step. Ask training for advice if needed."
+    ],
+    "up": "Anything unfinished carries through to the next session. Accurate reading matters more than getting to the end of the reader."
+   },
+   {
+    "n": 4,
+    "title": "Writing practice",
+    "job": "At least 3 writing practices.",
+    "open": [
+     "warmup",
+     "g:consolidating:Spelling Bee",
+     "g:consolidating:Word Whack",
+     "contrast2"
+    ],
+    "check": [
+     "Do them in this order: Spelling Practice (quiz), Unscramble the Sentences, Alphabetical Order",
+     "Extras if there is time: Let's Make Sentences, Sentence Completion",
+     "The child writes in their workbook"
+    ],
+    "up": "Anything unfinished carries through to the next session. Give Week 2 homework."
+   },
+   {
+    "n": 5,
+    "title": "Mini revision and Post-Spelling Challenge",
+    "job": "2 or 3 revision activities (usually one spelling game). Then the Post-Spelling Challenge, in the same session.",
+    "open": [
+     "recap",
+     "g:extending:Which Spelling?",
+     "g:extending:Build It",
+     "g:extending:Fill the Gap",
+     "spelling",
+     "homework",
+     "wrap"
+    ],
+    "check": [
+     "The child spells the 6 words again (Post-Spelling Challenge)",
+     "Compare with the Pre-Spelling score",
+     "Update the Reading Grid"
+    ],
+    "up": "Ready for the next lesson when all 6 words are spelt right. If not, carry on into Session 6."
+   },
+   {
+    "n": 6,
+    "title": "Extra practice (only if needed)",
+    "job": "Only if needed. Go back over the words or sound that were missed. Use new games so it feels fresh.",
+    "open": [
+     "warmup",
+     "wordlab:tape",
+     "g:emerging:Picture Match",
+     "g:consolidating:Build It",
+     "book:C"
+    ],
+    "check": [
+     "Do the Post-Spelling Challenge again at the end",
+     "Use Week 3 homework (word hunt) if needed"
+    ],
+    "up": "Ready for the next lesson when all 6 words are spelt right. Still not? Keep practising with different games."
+   }
+  ],
+  "extraRead": [
+   "make",
+   "name",
+   "zake",
+   "fape"
+  ]
+ }
+}
