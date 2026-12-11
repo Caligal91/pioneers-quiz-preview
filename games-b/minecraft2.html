@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Level B · Short a · Minecraft style (v2 preview)</title>
+<title>Level B · Short a · Minecraft style (v3 preview)</title>
 <style>
 :root{--ink:#0b2530;--glass:rgba(255,255,255,.12);--glass-2:rgba(255,255,255,.2);--line:rgba(255,255,255,.24);--mint:#3ee0a1;--mint-d:#17b57c;--gold:#ffc83d;--rose:#ff5d73;--sky:#6ad4ff;--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -287,7 +287,7 @@ function mineInit(){
   const b=e.target.closest('.cube');if(!b||G.locked||b.classList.contains('dead')||b.classList.contains('gone'))return;
   if(!b.classList.contains('sel')){$$('.cube.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pop();fb('Read "'+b.dataset.w+'". Does it have the short a sound? Tap it again to mine it, or pick another block.');return}
   G.locked=true;b.classList.remove('sel');const good=b.dataset.y==='1';
-  const {cx,cy,col}=await mineDig(b,good?3:1);
+  let cx,cy,col;try{({cx,cy,col}=await mineDig(b,good?3:1))}catch(err){const r=b.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;col='#cfdde9'}
   if(good){explode(cx,cy,col);b.classList.remove('crack3');b.classList.add('gone','boom');boom();setTimeout(ding,120);setTimeout(()=>flyGem(b),160);G.done++;setXP();$('#cnt').textContent=`Gems found: ${G.done} / ${G.total}`;fb(`Gem! "${b.dataset.w}" has the short a sound.`,'good');G.locked=false;if(G.done===G.total){G.locked=true;finish(true)}}
   else{buzz();b.classList.add('m-bad','dead','shake');loseHeart();fb(`Oops. "${b.dataset.w}" is not a short a word.`,'bad');G.locked=false;if(G.hearts===0)finish(false)}
  };
