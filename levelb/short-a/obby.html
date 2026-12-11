@@ -443,9 +443,9 @@ function tower(){
    return}
   const w=r.w;window.__answer=w;
   const gapS=r.s.replace(new RegExp(w,'i'),'<span class="gapslot" id="gs">___</span>');
-  const top=`<div class="wr"><div class="wpic">${r.e}</div><div><h2>${r.k==='tap'?'Spell the word with the bricks':'Type the word. Check the sentence for a clue.'}</h2><div class="sent" style="margin:0 0 8px">${gapS}</div><button class="hear" id="hr">🔊 Hear the word</button>${INS('t'+r.k)}</div></div>`;
-  const hearIt=async()=>{await sayWord(w);if(G&&G.alive)saySent(w)};
-  const firstSay=()=>{const k='t'+r.k;if(!said[k]){said[k]=1;const g=G;setTimeout(async()=>{if(G!==g||!g.alive)return;await instr(k);if(G===g&&g.alive)sayWord(w)},350)}else setTimeout(()=>{if(G&&G.id==='tower')sayWord(w)},350)};
+  const top=`<div class="wr"><div class="wpic">${r.e}</div><div><h2>${r.k==='tap'?'Spell the word with the bricks':'Type the word. Check the sentence for a clue.'}</h2><div class="sent" style="margin:0 0 8px">${gapS}</div><button class="hear" id="hr">🔊 Hear the ${r.k==='type'?'sentence':'word'}</button>${INS('t'+r.k)}</div></div>`;
+  const isT=r.k==='type';const hearIt=async()=>{if(isT){saySent(w);return}await sayWord(w);if(G&&G.alive)saySent(w)};
+  const firstSay=()=>{const k='t'+r.k;if(!said[k]){said[k]=1;const g=G;setTimeout(async()=>{if(G!==g||!g.alive)return;await instr(k);if(G===g&&g.alive)(isT?saySent(w):sayWord(w))},350)}else setTimeout(()=>{if(G&&G.id==='tower')(isT?saySent(w):sayWord(w))},350)};
   if(r.k==='tap'){
    let letters=[...w];const ex=[0,1,2][L];for(let k=0;k<ex;k++)letters.push(decoyL[Math.floor(Math.random()*decoyL.length)]);
    let sh=shuffle(letters);for(let t=0;t<6&&sh.join('').slice(0,w.length)===w;t++)sh=shuffle(letters);
