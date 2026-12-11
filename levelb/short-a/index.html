@@ -151,6 +151,7 @@ h1{font-size:clamp(28px,6vw,44px);margin:6px 0 4px;letter-spacing:-.03em;line-he
 @media(max-width:720px){.cards{grid-template-columns:1fr}.gcard{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 16px}.gcard .art{height:90px;flex:0 0 auto}.gcard .txt{flex:1;min-width:150px}.go{margin-top:8px}}
 @media(max-width:520px){.seg{display:flex}.seg button{flex:1;font-size:14px}#app{padding:10px 10px 100px}.panel{padding:14px}.gt{font-size:15px}.stars svg{width:62px;height:62px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.more{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.more span{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-right:2px}.more a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:30px;border:1px solid var(--line);background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:14px;text-decoration:none}.more a:hover{background:rgba(255,255,255,.26)}.more a.cur{background:rgba(255,255,255,.34);pointer-events:none}
 </style>
 </head>
 <body>
@@ -176,6 +177,7 @@ h1{font-size:clamp(28px,6vw,44px);margin:6px 0 4px;letter-spacing:-.03em;line-he
  </div>
 
  <section id="lobby" class="screen on">
+  <nav class="more" id="moreTop" aria-label="More games"></nav>
   <span class="eyebrow">Level B · Short a · Games Arcade</span>
   <h1>Short a Games</h1>
   <p class="sub">Three quick games to practise the short a sound. Earn gems, keep your hearts, collect stars.</p><div class="row"><button class="pill" id="hwel"></button></div>
@@ -396,6 +398,7 @@ function mobRound(){
  }
 }
 function next(){if(G.done>=G.total)finish(true);else mobRound()}
+(function(){const g=new URLSearchParams(location.search).get('g');const q=(g==='arcade'||g==='spelling')?'?g='+g:'';const L=[['Block World','index.html'],['Pet Park','pets.html'],['Obby','obby.html']];document.getElementById('moreTop').innerHTML='<span>More games</span>'+L.map(l=>`<a href="./${l[1]}${q}"${l[1]==='index.html'?' class="cur"':''}>${l[0]}</a>`).join('')})();
 </script>
 </body>
 </html>
