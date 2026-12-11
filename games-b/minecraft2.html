@@ -184,7 +184,7 @@ h1{font-size:clamp(28px,6vw,44px);margin:6px 0 4px;letter-spacing:-.03em;line-he
   </div>
   <div class="lvnote" id="lvnote"></div>
   <div class="cards">
-   <button class="gcard glass" data-g="mine"><div class="art"><div class="cube m-stone"><div class="f">⛏️</div></div></div><div class="txt"><h3>Mine the Ore</h3><p>Tap a block to hear the word, tap again to mine it. Only short a blocks hold gems.</p></div><span class="go">Play</span></button>
+   <button class="gcard glass" data-g="mine"><div class="art"><div class="cube m-stone"><div class="f">⛏️</div></div></div><div class="txt"><h3>Mine the Ore</h3><p>Read each block. Tap it, then tap again to mine it. Only short a blocks hold gems.</p></div><span class="go">Play</span></button>
    <button class="gcard glass" data-g="craft"><div class="art"><div class="cube m-dirt"><div class="f">🛠️</div></div></div><div class="txt"><h3>Craft the Word</h3><p>Look at the picture, then build the word from letter cubes. Tap or type it.</p></div><span class="go">Play</span></button>
    <button class="gcard glass" data-g="mob"><div class="art"><div class="cube m-moss"><div class="f">🛡️</div></div></div><div class="txt"><h3>Slime Quiz</h3><p>Finish the sentence and build new ones. Wrong answers let the slime creep closer.</p></div><span class="go">Play</span></button>
   </div>
@@ -282,10 +282,10 @@ function mineInit(){
  const no=[...shuffle(Object.keys(NOT_A)).slice(0,n-decTwo),...shuffle(DECOY2).slice(0,decTwo)];
  const blocks=shuffle([...yes.map(w=>({w,y:1})),...no.map(w=>({w,y:0}))]);
  G.total=n;G.cur=blocks;
- stage.innerHTML=`<div class="fb" id="fb">Mine every block with the short a sound, like in cat. Tap once to hear it, tap again to mine it.</div><div class="panel glass"><div class="board" id="board">${blocks.map((b,i)=>cube(b.w,{cls:'can in',attr:`data-w="${b.w}" data-y="${b.y}"`,style:`animation-delay:${i*45}ms`})).join('')}</div><div class="counter" id="cnt">Gems found: 0 / ${n}</div></div>`;
+ stage.innerHTML=`<div class="fb" id="fb">Read each block. Mine every block with the short a sound, like in cat. Tap once to pick it, tap again to mine it.</div><div class="panel glass"><div class="board" id="board">${blocks.map((b,i)=>cube(b.w,{cls:'can in',attr:`data-w="${b.w}" data-y="${b.y}"`,style:`animation-delay:${i*45}ms`})).join('')}</div><div class="counter" id="cnt">Gems found: 0 / ${n}</div></div>`;
  $('#board').onclick=async e=>{
   const b=e.target.closest('.cube');if(!b||G.locked||b.classList.contains('dead')||b.classList.contains('gone'))return;
-  if(!b.classList.contains('sel')){$$('.cube.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');say(b.dataset.w);pop();fb('Tap "'+b.dataset.w+'" again to mine it, or pick another block.');return}
+  if(!b.classList.contains('sel')){$$('.cube.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pop();fb('Read "'+b.dataset.w+'". Does it have the short a sound? Tap it again to mine it, or pick another block.');return}
   G.locked=true;b.classList.remove('sel');const good=b.dataset.y==='1';
   const {cx,cy,col}=await mineDig(b,good?3:1);
   if(good){explode(cx,cy,col);b.classList.remove('crack3');b.classList.add('gone','boom');boom();setTimeout(ding,120);setTimeout(()=>flyGem(b),160);G.done++;setXP();$('#cnt').textContent=`Gems found: ${G.done} / ${G.total}`;fb(`Gem! "${b.dataset.w}" has the short a sound.`,'good');G.locked=false;if(G.done===G.total){G.locked=true;finish(true)}}
