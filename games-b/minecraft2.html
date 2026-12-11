@@ -37,6 +37,15 @@ body::before{content:'';position:fixed;left:0;right:0;bottom:0;height:74px;z-ind
 .cube.mining .f::after{content:'';position:absolute;inset:0;border-radius:10px;background:linear-gradient(120deg,transparent 44%,rgba(0,0,0,.32) 45.5%,transparent 47%),linear-gradient(35deg,transparent 56%,rgba(0,0,0,.28) 57.5%,transparent 59%),linear-gradient(80deg,transparent 30%,rgba(0,0,0,.25) 31%,transparent 32.5%)}
 .cube.shake{animation:shake .4s linear}
 @keyframes shake{0%,100%{translate:0}20%{translate:-5px 1px}40%{translate:5px -1px}60%{translate:-4px 1px}80%{translate:3px 0}}
+/* pickaxe + cracks + explosion */
+.pick{position:fixed;width:84px;height:115px;z-index:998;pointer-events:none;transform-origin:50% 95%;filter:drop-shadow(0 10px 8px rgba(0,20,30,.35));will-change:transform}
+.pick svg{display:block;width:100%;height:100%}
+.cube.boom{opacity:0!important;transition:none!important;pointer-events:none}
+.cube.crack1 .f::after,.cube.crack2 .f::after,.cube.crack3 .f::after{content:'';position:absolute;inset:0;border-radius:10px;pointer-events:none}
+.cube.crack1 .f::after{background:linear-gradient(120deg,transparent 44%,rgba(0,0,0,.34) 45.5%,transparent 47%)}
+.cube.crack2 .f::after{background:linear-gradient(120deg,transparent 44%,rgba(0,0,0,.34) 45.5%,transparent 47%),linear-gradient(35deg,transparent 56%,rgba(0,0,0,.3) 57.5%,transparent 59%)}
+.cube.crack3 .f::after{background:linear-gradient(120deg,transparent 44%,rgba(0,0,0,.38) 45.5%,transparent 47%),linear-gradient(35deg,transparent 56%,rgba(0,0,0,.34) 57.5%,transparent 59%),linear-gradient(80deg,transparent 30%,rgba(0,0,0,.3) 31%,transparent 32.5%),linear-gradient(160deg,transparent 62%,rgba(0,0,0,.3) 63.5%,transparent 65%)}
+.cube.crack3 .f{filter:brightness(.93)}
 /* ===== HUD ===== */
 .glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 10px 30px rgba(0,20,30,.2),inset 0 1px 0 rgba(255,255,255,.25)}
 #hud{display:none;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px;border-radius:22px;margin-bottom:16px;position:sticky;top:10px;z-index:5}
@@ -223,6 +232,47 @@ $('#lvnote').textContent=LVNOTE[G.level];
 $$('.gcard').forEach(c=>c.onclick=()=>{pop();start(c.dataset.g)});
 
 /* ---------- 1. Mine the Ore ---------- */
+const PICK='<svg viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pkW" x1="0" x2="1"><stop offset="0" stop-color="#c98a52"/><stop offset=".5" stop-color="#e2a96e"/><stop offset="1" stop-color="#a86a38"/></linearGradient><linearGradient id="pkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbff"/><stop offset=".45" stop-color="#9fd8f0"/><stop offset="1" stop-color="#4f9fcb"/></linearGradient></defs><rect x="35" y="20" width="10" height="86" rx="5" fill="url(#pkW)"/><rect x="35" y="86" width="10" height="5" fill="#8d5a2e" opacity=".5"/><path d="M3 34 Q40 -6 77 34 L68 40 Q40 12 12 40 Z" fill="url(#pkS)" stroke="#2f7ba3" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 26 Q40 6 64 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><rect x="30" y="16" width="20" height="14" rx="5" fill="#7b8fa0"/><rect x="30" y="16" width="20" height="5" rx="3" fill="#b9c8d4"/></svg>';
+function boom(){tone(130,.28,'triangle',.13);tone(70,.4,'sine',.16,.02);tone(260,.12,'square',.03,.01)}
+/* swing the pickaxe at a block `hits` times; resolves right after the last impact */
+async function mineDig(b,hits){
+ const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,side=cx>innerWidth/2?-1:1,px=cx+side*70,py=cy+62;
+ const col=(getComputedStyle(b).getPropertyValue('--c1')||'#ccc').trim();
+ const p=document.createElement('div');p.className='pick';p.innerHTML=PICK;p.style.cssText=`left:${px-42}px;top:${py-109}px`;document.body.appendChild(p);
+ const T=a=>`scaleX(${side}) rotate(${a}deg)`;let rest=-8;
+ await p.animate([{transform:T(rest)+' translateY(30px) scale(.6)',opacity:0},{transform:T(rest),opacity:1}],{duration:170,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'}).finished;
+ for(let i=1;i<=hits;i++){
+  await p.animate([{transform:T(rest)},{transform:T(rest+7),offset:.28},{transform:T(-50)}],{duration:150,easing:'cubic-bezier(.5,0,1,.55)',fill:'forwards'}).finished;
+  b.classList.remove('crack'+(i-1));b.classList.add('crack'+i);
+  tone(640+i*140,.07,'square',.035);tone(170,.1,'triangle',.09);
+  b.animate([{translate:'0 0'},{translate:'-5px 1px'},{translate:'5px -1px'},{translate:'-3px 0'},{translate:'0 0'}],{duration:150});
+  burst(cx,cy,col,i<hits?5:3);
+  rest=-24;
+  if(i<hits)await p.animate([{transform:T(-50)},{transform:T(rest)}],{duration:100,easing:'ease-out',fill:'forwards'}).finished;
+ }
+ p.animate([{transform:T(-50),opacity:1},{transform:T(-30)+' translateY(14px)',opacity:0}],{duration:240,easing:'ease-in',fill:'forwards'}).onfinish=()=>p.remove();
+ return{cx,cy,col};
+}
+/* big block explosion: flash, shock ring, flying chunks, sparks */
+function explode(cx,cy,col){
+ const mk=(css)=>{const e=document.createElement('i');e.style.cssText='position:fixed;pointer-events:none;z-index:999;'+css;document.body.appendChild(e);return e};
+ const fl=mk(`left:${cx-70}px;top:${cy-70}px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,236,150,.9) 35%,rgba(255,180,60,0) 70%)`);
+ fl.animate([{transform:'scale(.2)',opacity:1},{transform:'scale(1.9)',opacity:0}],{duration:380,easing:'ease-out'}).onfinish=()=>fl.remove();
+ const rg=mk(`left:${cx-40}px;top:${cy-40}px;width:80px;height:80px;border-radius:50%;border:5px solid rgba(255,255,255,.9);box-shadow:0 0 18px rgba(255,255,255,.8)`);
+ rg.animate([{transform:'scale(.3)',opacity:.95},{transform:'scale(3.4)',opacity:0}],{duration:520,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>rg.remove();
+ const shades=[col,`color-mix(in srgb,${col},#fff 45%)`,`color-mix(in srgb,${col},#000 22%)`,`color-mix(in srgb,${col},#000 38%)`];
+ for(let k=0;k<26;k++){
+  const z=7+Math.random()*13,a=Math.random()*Math.PI*2,d=70+Math.random()*130,dx=Math.cos(a)*d,dy=Math.sin(a)*d*.8-40,sp=(Math.random()-.5)*720;
+  const c=mk(`left:${cx}px;top:${cy}px;width:${z}px;height:${z}px;margin:${-z/2}px 0 0 ${-z/2}px;border-radius:3px;background:linear-gradient(135deg,${shades[k%4]},${shades[(k+2)%4]});box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 3px 5px rgba(0,0,0,.25)`);
+  c.animate([{transform:'translate(0,0) rotate(0) scale(1)',opacity:1},{transform:`translate(${dx*.7}px,${dy}px) rotate(${sp*.5}deg) scale(1)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy+150+Math.random()*60}px) rotate(${sp}deg) scale(.5)`,opacity:0}],{duration:760+Math.random()*420,easing:'cubic-bezier(.2,.6,.5,1)'}).onfinish=()=>c.remove();
+ }
+ for(let k=0;k<12;k++){
+  const a=(k/12)*Math.PI*2+Math.random()*.4,d=60+Math.random()*60;
+  const s=mk(`left:${cx}px;top:${cy}px;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:${k%2?'#ffe27a':'#fff'};box-shadow:0 0 8px #ffd23d`);
+  s.animate([{transform:'translate(0,0) scale(1.2)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(0)`,opacity:0}],{duration:420+Math.random()*200,easing:'ease-out'}).onfinish=()=>s.remove();
+ }
+ const pn=$('.panel');if(pn)pn.animate([{translate:'0 0'},{translate:'0 5px'},{translate:'0 -4px'},{translate:'0 2px'},{translate:'0 0'}],{duration:320});
+}
 function mineInit(){
  const n=[4,6,8][G.level];
  const one=Object.keys(SHORT_A).filter(w=>!TWO.includes(w)),two=TWO;
@@ -236,9 +286,9 @@ function mineInit(){
  $('#board').onclick=async e=>{
   const b=e.target.closest('.cube');if(!b||G.locked||b.classList.contains('dead')||b.classList.contains('gone'))return;
   if(!b.classList.contains('sel')){$$('.cube.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');say(b.dataset.w);pop();fb('Tap "'+b.dataset.w+'" again to mine it, or pick another block.');return}
-  G.locked=true;b.classList.remove('sel');b.classList.add('mining');tone(180,.1,'triangle',.07);await wait(340);
-  const r=b.getBoundingClientRect(),col=getComputedStyle(b).getPropertyValue('--c1')||'#ccc';b.classList.remove('mining');
-  if(b.dataset.y==='1'){burst(r.left+r.width/2,r.top+r.height/2,col.trim());b.classList.add('gone');ding();flyGem(b);G.done++;setXP();$('#cnt').textContent=`Gems found: ${G.done} / ${G.total}`;fb(`Gem! "${b.dataset.w}" has the short a sound.`,'good');G.locked=false;if(G.done===G.total){G.locked=true;finish(true)}}
+  G.locked=true;b.classList.remove('sel');const good=b.dataset.y==='1';
+  const {cx,cy,col}=await mineDig(b,good?3:1);
+  if(good){explode(cx,cy,col);b.classList.remove('crack3');b.classList.add('gone','boom');boom();setTimeout(ding,120);setTimeout(()=>flyGem(b),160);G.done++;setXP();$('#cnt').textContent=`Gems found: ${G.done} / ${G.total}`;fb(`Gem! "${b.dataset.w}" has the short a sound.`,'good');G.locked=false;if(G.done===G.total){G.locked=true;finish(true)}}
   else{buzz();b.classList.add('m-bad','dead','shake');loseHeart();fb(`Oops. "${b.dataset.w}" is not a short a word.`,'bad');G.locked=false;if(G.hearts===0)finish(false)}
  };
 }
