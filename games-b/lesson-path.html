@@ -1,0 +1,80 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Short a Path – lesson path style preview</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--g:#58cc02;--gd:#58a700;--b:#1cb0f6;--bd:#1899d6;--r:#ff4b4b;--rd:#ea2b2b;--y:#ffc800;--ink:#3c3c3c;--line:#e5e5e5}
+body{margin:0;font-family:"Nunito","Trebuchet MS","Segoe UI",sans-serif;font-weight:800;color:var(--ink);background:#fff;min-height:100vh}
+.app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;position:relative}
+.top{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:2px solid var(--line);font-size:18px;position:sticky;top:0;background:#fff;z-index:5}
+.top span{display:flex;gap:6px;align-items:center}
+.unit{margin:16px;padding:16px;border-radius:16px;color:#fff;background:var(--g);box-shadow:0 4px 0 var(--gd)}
+.unit h2{margin:0;font-size:22px}.unit p{margin:4px 0 0;font-weight:700;opacity:.95}
+.path{display:flex;flex-direction:column;align-items:center;gap:18px;padding:20px 0 60px}
+.node{width:76px;height:70px;border-radius:50%;border:0;font-size:32px;background:var(--g);box-shadow:0 7px 0 var(--gd);cursor:pointer;color:#fff;position:relative}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gd)}
+.node.lock{background:#e5e5e5;box-shadow:0 7px 0 #b7b7b7;filter:grayscale(1);cursor:default}
+.node.done{background:var(--y);box-shadow:0 7px 0 #d9a900}
+.node .lbl{position:absolute;top:88px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--ink);white-space:nowrap}
+.start{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:#fff;color:var(--g);border:2px solid var(--line);border-radius:12px;padding:3px 12px;font-size:14px;animation:bob 1.2s infinite}
+@keyframes bob{50%{transform:translate(-50%,-5px)}}
+.note{text-align:center;color:#999;font-size:13px;padding:0 20px 24px;font-weight:700}
+/* lesson */
+#lesson{display:none;flex:1;flex-direction:column}
+.lt{display:flex;align-items:center;gap:12px;padding:16px}
+.x{background:none;border:0;font-size:26px;color:#afafaf;cursor:pointer}
+.bar{flex:1;height:16px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--g);border-radius:99px;transition:width .4s;box-shadow:inset 0 5px 0 #fff3}
+.hp{color:var(--r);font-size:18px}
+.body{flex:1;padding:8px 20px;text-align:center}
+.body h3{font-size:24px;margin:8px 0 14px;text-align:left}
+.mascot{display:flex;gap:10px;align-items:center;text-align:left;margin-bottom:12px}
+.mascot .m{font-size:54px}.bubble{border:2px solid var(--line);border-radius:14px;padding:10px 14px;position:relative;font-size:17px}
+.big{font-size:110px;margin:6px 0}
+.say{width:64px;height:56px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:#fff;font-size:26px;cursor:pointer;color:var(--b)}
+.choices{display:grid;gap:10px;margin-top:14px}
+.choices.two{grid-template-columns:1fr 1fr}
+.ch{border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;background:#fff;padding:14px;font:inherit;font-size:22px;color:var(--ink);cursor:pointer}
+.ch.pick{border-color:var(--b);background:#ddf4ff;color:var(--bd)}
+.ch .e{font-size:54px;display:block}
+.line{min-height:62px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);display:flex;gap:6px;padding:8px;flex-wrap:wrap;margin:18px 0;justify-content:center}
+.tile{border:2px solid var(--line);border-bottom-width:5px;background:#fff;border-radius:12px;padding:8px 16px;font:inherit;font-size:26px;cursor:pointer;color:var(--ink)}
+.tile.used{background:#e5e5e5;color:#e5e5e5;border-color:#e5e5e5;cursor:default}
+.bank{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.foot{border-top:2px solid var(--line);padding:16px 20px 22px;transition:background .2s}
+.foot.ok{background:#d7ffb8}.foot.no{background:#ffdfe0}
+.fb{display:none;font-size:22px;margin-bottom:10px;text-align:left}
+.foot.ok .fb{display:block;color:#58a700}.foot.no .fb{display:block;color:#ea2b2b}
+.check{width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-size:18px;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--g);box-shadow:0 4px 0 var(--gd);cursor:pointer}
+.check:disabled{background:#e5e5e5;color:#afafaf;box-shadow:0 4px 0 #cfcfcf;cursor:default}
+.foot.no .check{background:var(--r);box-shadow:0 4px 0 var(--rd)}
+.end{text-align:center;padding:40px 20px}.end .big{font-size:90px}
+.stat{display:inline-block;border:2px solid var(--y);border-radius:14px;padding:8px 18px;margin:6px;color:#c79100;font-size:20px}
+</style></head><body><div class="app">
+<div id="home"><div class="top"><span>🇦🇺 Level B</span><span>🔥 <b id="streak">3</b></span><span>💎 <b id="gems">0</b></span><span>❤️ 5</span></div>
+ <div class="unit"><h2>Unit 1: Short a</h2><p>Games Arcade · 4 quick games</p></div>
+ <div class="path" id="path"></div><div class="note">Preview only. Pictures are emoji; the real games use the kids' picture set and the Lexi voice. Each level (Emerging, Consolidating, Extending) gets its own path.</div></div>
+<div id="lesson"><div class="lt"><button class="x" id="x">✕</button><div class="bar"><i id="bar"></i></div><div class="hp" id="hp">❤️ 5</div></div><div class="body" id="body"></div>
+ <div class="foot" id="foot"><div class="fb" id="fb"></div><button class="check" id="check" disabled>Check</button></div></div>
+</div><script src="common.js"></script><script>
+let xp=0,hearts=5,STREAK=3;
+const NODES=[['🖼️','Pick the picture','pick'],['⌨️','Spell the word','spell'],['🧺','Sort the sounds','sort'],['⭐','Mixed practice','mix']];
+$('#path').innerHTML=NODES.map((n,i)=>`<button class="node ${i>2?'lock':''}" data-i="${i}" style="margin-left:${[0,70,0,-70][i]}px">${i==0?'<span class="start">START</span>':''}${i>2?'🔒':n[0]}<span class="lbl">${n[1]}</span></button>`).join('');
+$$('.node').forEach(n=>{if(!n.classList.contains('lock'))n.onclick=()=>run(NODES[+n.dataset.i][2],n)});
+const ex={
+ pick(){const w=rnd(Object.keys(WORDS));const o=shuffle([w,...shuffle(Object.keys(NOT)).slice(0,3)]).slice(0,4);return{t:'Which one is the "'+w+'"?',say:w,render:b=>{b.innerHTML=`<div class="mascot"><div class="m">🦘</div><div class="bubble">Tap the picture!</div></div><button class="say" id="s">🔊</button><div class="choices two">${shuffle([w,...shuffle(Object.keys(NOT)).slice(0,3)]).map(k=>`<button class="ch" data-v="${k}"><span class="e">${WORDS[k]||NOT[k]}</span>${k}</button>`).join('')}</div>`;$('#s').onclick=()=>say(w);setTimeout(()=>say(w),250);return single(b,w)}}},
+ spell(){const w=rnd(Object.keys(SPELL));return{t:'Type what you hear',render:b=>{const L=shuffle([...w,...shuffle([...'estmpd']).slice(0,2)]);b.innerHTML=`<div class="mascot"><div class="m">🦘</div><div class="bubble">Spell the word!</div></div><div class="big">${SPELL[w]}</div><button class="say" id="s">🔊</button><div class="line" id="line"></div><div class="bank">${L.map((l,k)=>`<button class="tile" data-k="${k}">${l}</button>`).join('')}</div>`;$('#s').onclick=()=>say(w);setTimeout(()=>say(w),250);
+   const got=[];const show=()=>{$('#line').innerHTML=got.map(g=>`<button class="tile" data-k="${g.k}">${g.l}</button>`).join('');$$('#line .tile').forEach(t=>t.onclick=()=>{const i=got.findIndex(g=>g.k==t.dataset.k);const g=got.splice(i,1)[0];$(`.bank .tile[data-k="${g.k}"]`).classList.remove('used');show();upd()});};
+   const upd=()=>{$('#check').disabled=got.length===0};
+   $$('.bank .tile').forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;t.classList.add('used');got.push({k:t.dataset.k,l:t.textContent});beep(520,.05,'sine');show();upd()});
+   return()=>({ok:got.map(g=>g.l).join('')===w,ans:w})}}},
+ sort(){const yes=shuffle(Object.keys(WORDS)).slice(0,3),no=shuffle(Object.keys(NOT)).slice(0,2);return{t:'Select the words with the short a sound',render:b=>{b.innerHTML=`<div class="mascot"><div class="m">🦘</div><div class="bubble">Pick all the short a words (like cat).</div></div><div class="choices two">${shuffle([...yes,...no]).map(k=>`<button class="ch" data-v="${k}"><span class="e">${WORDS[k]||NOT[k]}</span>${k}</button>`).join('')}</div>`;
+   $$('.ch').forEach(c=>c.onclick=()=>{c.classList.toggle('pick');say(c.dataset.v);$('#check').disabled=!$$('.ch.pick').length});
+   return()=>{const p=$$('.ch.pick').map(c=>c.dataset.v).sort().join(),y=[...yes].sort().join();return{ok:p===y,ans:yes.join(', ')}}}}},
+};
+function single(b,w){$$('.ch').forEach(c=>c.onclick=()=>{$$('.ch').forEach(x=>x.classList.remove('pick'));c.classList.add('pick');$('#check').disabled=false;});return()=>({ok:($('.ch.pick')||{dataset:{}}).dataset.v===w,ans:w})}
+let Q,qi,checker,state;
+function run(kind){const list=kind==='mix'?['pick','spell','sort','pick','spell']:Array(5).fill(kind);Q=list;qi=0;xp=0;hearts=5;$('#home').style.display='none';$('#lesson').style.display='flex';next()}
+function next(){if(qi>=Q.length)return end();const e=ex[Q[qi]]();$('#bar').style.width=qi/Q.length*100+'%';$('#hp').textContent='❤️ '+hearts;const body=$('#body');body.innerHTML='';body.insertAdjacentHTML('afterbegin',`<h3>${e.t}</h3>`);const holder=document.createElement('div');body.appendChild(holder);checker=e.render(holder);state='check';$('#foot').className='foot';$('#fb').textContent='';$('#check').textContent='Check';$('#check').disabled=true}
+$('#check').onclick=()=>{if(state==='check'){const r=checker();const f=$('#foot');if(r.ok){f.className='foot ok';$('#fb').textContent=rnd(['Nice!','Great job!','You got it!','Super!']);ding();xp+=10}else{f.className='foot no';$('#fb').innerHTML='Correct answer: '+r.ans;buzz();hearts--;$('#hp').textContent='❤️ '+hearts}$('#check').textContent='Continue';state='next';qi++;$$('.ch,.tile').forEach(x=>x.style.pointerEvents='none')}else next()};
+$('#x').onclick=()=>{$('#lesson').style.display='none';$('#home').style.display=''};
+function end(){$('#bar').style.width='100%';$('#foot').style.display='none';$('#body').innerHTML=`<div class="end"><div class="big">🏆</div><h2>Lesson complete!</h2><div class="stat">⚡ ${xp} XP</div><div class="stat">🎯 ${Math.round(xp/50*100)}%</div><p>🔥 ${STREAK+1} day streak!</p><button class="check" id="again">Continue</button></div>`;confetti(['⭐','🎉','🔥']);$('#again').onclick=()=>{$('#foot').style.display='';$('#lesson').style.display='none';$('#home').style.display='';$('#gems').textContent=+$('#gems').textContent+Math.round(xp/10)}}
+</script></body></html>

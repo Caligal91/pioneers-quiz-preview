@@ -1,0 +1,87 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Short a Obby – obby style preview</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;font-weight:800;color:#fff;min-height:100vh;background:#1b1d2a;overflow-x:hidden}
+.wrap{max-width:960px;margin:0 auto;padding:10px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#232634;border-radius:12px;padding:8px 14px;font-size:18px}
+.pill{background:#393b4d;border-radius:99px;padding:4px 14px}
+.back{border:0;border-radius:10px;background:#393b4d;color:#fff;font:inherit;padding:6px 14px;cursor:pointer}
+h1{text-align:center;margin:16px 0 2px;font-size:min(40px,8vw);letter-spacing:1px;color:#00e5ff;text-shadow:0 4px 0 #0a5b6b}
+.sub{text-align:center;color:#aab;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{border:0;border-radius:14px;padding:0;overflow:hidden;cursor:pointer;background:#2b2e40;color:#fff;font:inherit;text-align:left;transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.card .th{height:110px;display:flex;align-items:center;justify-content:center;font-size:56px}
+.card .tx{padding:10px 12px}.card .tx b{font-size:18px;display:block}.card .tx span{font-size:13px;color:#aab;font-weight:700}
+.world{position:relative;height:250px;border-radius:14px;overflow:hidden;background:linear-gradient(#5ec8ff,#bfe9ff 70%);margin:10px 0}
+.lava{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#ff6a00 0 24px,#ff9500 24px 48px)}
+.plat{position:absolute;bottom:60px;width:15.5%;height:24px;border-radius:6px;background:#3ddc4a;box-shadow:inset 0 -8px 0 #1fa32b,0 4px 0 #0007;transition:background .3s}
+.plat.cp{background:#ffd23f;box-shadow:inset 0 -8px 0 #c79a00,0 4px 0 #0007}
+.plat.cur{outline:3px solid #fff}
+.flag{position:absolute;bottom:84px;font-size:30px}
+.av{position:absolute;bottom:84px;width:30px;height:60px;transition:left .45s cubic-bezier(.3,1.6,.5,1),bottom .45s}
+.av i{position:absolute;display:block}
+.av .h{left:5px;top:0;width:20px;height:18px;background:#ffd23f;border-radius:4px}
+.av .t{left:2px;top:19px;width:26px;height:22px;background:#2f7bff;border-radius:3px}
+.av .l{left:3px;top:42px;width:11px;height:18px;background:#3ddc4a;border-radius:3px}.av .l2{left:16px}
+.av.fall{bottom:-80px;transition:bottom .6s ease-in;opacity:.3}
+.q{background:#232634;border-radius:14px;padding:14px;text-align:center}
+.pic{font-size:72px;line-height:1.1}
+.say{border:0;border-radius:10px;background:#00a2ff;color:#fff;font:inherit;font-size:20px;padding:6px 14px;cursor:pointer;box-shadow:0 4px 0 #0070b0}
+.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.brick{border:0;border-radius:10px;font:inherit;font-size:min(30px,7vw);color:#fff;padding:12px 26px;min-width:110px;cursor:pointer;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.brick::before{content:"";position:absolute;top:-6px;left:14px;width:14px;height:8px;border-radius:3px 3px 0 0;background:inherit;box-shadow:30px 0 0 0 currentColor;box-shadow:none}
+.brick:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.c0{background:#e8453c}.c1{background:#2f7bff}.c2{background:#3ddc4a;color:#073}.c3{background:#ffb400;color:#522}
+.msg{min-height:26px;margin-top:8px;font-size:18px;color:#ffd23f}
+.coinfield{position:relative;height:300px;border-radius:14px;overflow:hidden;background:linear-gradient(#2b2e60,#4b3a8f);margin:10px 0;touch-action:manipulation}
+.coin{position:absolute;border:0;border-radius:50%;width:84px;height:84px;font:inherit;font-size:20px;color:#5a3b00;background:radial-gradient(circle at 35% 30%,#fff3a8,#ffc400 60%,#c68a00);box-shadow:0 5px 0 #8a5d00;cursor:pointer;animation:fl 5s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(28px) rotate(8deg)}}
+.coin.got{animation:none;transform:scale(0);opacity:0;transition:.3s}
+.coin.bad{background:radial-gradient(circle at 35% 30%,#ffb3b3,#e8453c 60%,#8a1d17);color:#fff}
+.tower{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;min-height:180px;justify-content:flex-start;margin:8px 0}
+.tb{width:120px;height:34px;border-radius:6px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 3px 0 #0006;animation:drop .35s}
+@keyframes drop{from{transform:translateY(-120px)}}
+.letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.xp{height:12px;border-radius:99px;background:#393b4d;overflow:hidden;margin-top:8px}.xp i{display:block;height:100%;width:0;background:#3ddc4a;transition:width .4s}
+.note{text-align:center;color:#778;font-size:13px;margin-top:16px}
+</style></head><body><div class="wrap">
+<div class="hud"><button class="back" id="back" style="visibility:hidden">◀ Lobby</button><span class="pill">🪙 <b id="coins">0</b></span><span class="pill">🏅 Rank #<b id="rank">12</b></span></div>
+<div id="home"><h1>SHORT A OBBY</h1><div class="sub">Level B · Games Arcade · obby style</div>
+ <div class="cards">
+  <button class="card" data-g="obby"><div class="th" style="background:linear-gradient(#5ec8ff,#3ddc4a)">🏃</div><div class="tx"><b>Obby Run</b><span>Answer to jump to the next platform. Wrong = lava!</span></div></button>
+  <button class="card" data-g="coins"><div class="th" style="background:linear-gradient(#2b2e60,#6b4bd0)">🪙</div><div class="tx"><b>Coin Rush</b><span>Grab only the short a coins</span></div></button>
+  <button class="card" data-g="tower"><div class="th" style="background:linear-gradient(#ff8a3c,#e8453c)">🧱</div><div class="tx"><b>Brick Tower</b><span>Spell the word and build the tower</span></div></button>
+ </div><div class="note">Preview only. Pictures are emoji; the real games use the kids' picture set and the Lexi voice. 3 levels (Emerging, Consolidating, Extending) like Level A.</div></div>
+<div id="game" style="display:none"></div></div>
+<script src="common.js"></script><script>
+let coins=0;const hud=()=>$('#coins').textContent=coins;const G=$('#game');
+$('#back').onclick=()=>{G.style.display='none';G.innerHTML='';$('#home').style.display='';$('#back').style.visibility='hidden'};
+$$('.card').forEach(b=>b.onclick=()=>{$('#home').style.display='none';G.style.display='';$('#back').style.visibility='';({obby,coins:coinRush,tower})[b.dataset.g]()});
+const SETS=[['bat','bit','but','🦇'],['hat','hit','hot','🎩'],['cat','cot','cut','🐱'],['pan','pen','pin','🍳'],['bag','big','bug','👜'],['ham','him','hum','🍖'],['map','mop','mup','🗺️']];
+function obby(){const qs=shuffle(SETS).slice(0,6);let i=0,cp=0;
+ const xs=[2,17.5,33,48.5,64,79.5];
+ G.innerHTML=`<div class="world" id="w">${xs.map((x,k)=>`<div class="plat ${k%3==0?'cp':''}" style="left:${x}%" id="p${k}"></div>`).join('')}<div class="flag" style="left:${xs[5]+6}%">🏁</div><div class="av" id="av" style="left:calc(${xs[0]}% + 3%)"><i class="h"></i><i class="t"></i><i class="l"></i><i class="l l2"></i></div><div class="lava"></div></div><div class="q" id="q"></div><div class="xp"><i id="xp"></i></div>`;
+ const place=k=>{const a=$('#av');a.className='av';a.style.left=`calc(${xs[k]}% + 3%)`;a.style.bottom='84px'};
+ const ask=()=>{const [w,a,b,pic]=qs[i];$('#q').innerHTML=`<div class="pic">${pic}</div><button class="say" id="hear">🔊 Hear it</button><div class="opts">${shuffle([w,a,b]).map((o,k)=>`<button class="brick c${k}" data-o="${o}">${o}</button>`).join('')}</div><div class="msg"></div>`;$('#hear').onclick=()=>say(w);setTimeout(()=>say(w),250);
+  $$('.brick').forEach(o=>o.onclick=async()=>{$$('.brick').forEach(x=>x.onclick=null);if(o.dataset.o===w){ding();say(w);i++;place(i);coins+=5;hud();$('#xp').style.width=i/6*100+'%';$('.msg').textContent='Nice jump! +5 🪙';if(i%3===0)cp=i;await wait(900);if(i>=6){$('#q').innerHTML='<div class="pic">🏆</div><h2>You reached the finish!</h2><div class="msg">+25 🪙 bonus</div>';coins+=25;hud();$('#rank').textContent=3;confetti(['🪙','⭐','🎉'])}else ask()}
+   else{buzz();const a=$('#av');a.classList.add('fall');$('.msg').textContent='Oops! Into the lava. Back to the checkpoint!';await wait(1100);i=cp;place(i);ask()}})};
+ ask()}
+function coinRush(){const yes=shuffle(Object.keys(WORDS)).slice(0,6),no=shuffle(Object.keys(NOT)).slice(0,5);let left=6,t=45,over=false;
+ G.innerHTML=`<div class="q"><b>Grab the coins with the short a sound (like <u>cat</u>)</b><div class="xp"><i id="xp"></i></div><div class="msg" id="m">Tap a coin to hear it, tap again to grab it. ⏱ <span id="t">45</span>s</div></div><div class="coinfield" id="f"></div>`;
+ const f=$('#f');let sel=null;
+ shuffle([...yes.map(w=>[w,1]),...no.map(w=>[w,0])]).forEach(([w,y],k)=>{const c=document.createElement('button');c.className='coin';c.textContent=w;c.dataset.y=y;c.style.left=(4+(k%6)*15.5)+'%';c.style.top=(8+Math.floor(k/6)*100+(k%2)*30)+'px';c.style.animationDelay=-(k*.7)+'s';
+  c.onclick=async()=>{if(over)return;if(sel!==c){sel=c;say(w);c.style.outline='4px solid #fff';$$('.coin').forEach(x=>{if(x!==c)x.style.outline=''});return}sel=null;
+   if(y){c.classList.add('got');ding();coins+=3;hud();left--;$('#xp').style.width=(6-left)/6*100+'%';if(!left){over=true;$('#m').textContent='All coins grabbed! 🎉';confetti(['🪙','⭐'])}}
+   else{c.classList.add('bad');buzz();c.style.outline='';t=Math.max(0,t-5);$('#m').innerHTML=`"${w}" is not a short a! −5s ⏱ <span id="t">${t}</span>s`}};f.appendChild(c)});
+ const iv=setInterval(()=>{if(over||!$('#t')){clearInterval(iv);return}t--;$('#t').textContent=t;if(t<=0){over=true;clearInterval(iv);$('#m').textContent="Time's up! Try again."}},1000)}
+function tower(){const ws=shuffle(Object.keys(SPELL)).slice(0,3);let i=0;const COL=['#e8453c','#2f7bff','#3ddc4a','#ffb400','#a855f7'];
+ const round=()=>{const w=ws[i],got=[];const L=shuffle([...w,...shuffle([...'estmpd']).slice(0,2)]);
+  G.innerHTML=`<div class="q"><div class="pic">${SPELL[w]}</div><button class="say" id="hear">🔊 Hear it</button><div class="tower" id="tw"></div><div class="letters">${L.map((l,k)=>`<button class="brick c${k%4}" style="min-width:64px;padding:10px 18px" data-k="${k}" data-l="${l}">${l}</button>`).join('')}</div><div class="msg"></div><div class="xp"><i style="width:${i/3*100}%"></i></div></div>`;
+  $('#hear').onclick=()=>say(w);setTimeout(()=>say(w),250);
+  $$('.letters .brick').forEach(b=>b.onclick=async()=>{if(got.length>=w.length)return;got.push(b);b.style.visibility='hidden';beep(520,.05);const d=document.createElement('div');d.className='tb';d.style.background=COL[got.length%5];d.textContent=b.dataset.l;$('#tw').appendChild(d);
+   if(got.length===w.length){if(got.map(x=>x.dataset.l).join('')===w){ding();say(w);coins+=10;hud();$('.msg').textContent=`Tower built: "${w}"! +10 🪙`;await wait(1300);if(++i<3)round();else{G.innerHTML='<div class="q"><div class="pic">🏆</div><h2>3 towers built!</h2></div>';confetti(['🪙','⭐','🧱'])}}
+    else{buzz();$('.msg').textContent='The tower fell over! Try again.';await wait(900);round()}}})};
+ round()}
+</script></body></html>
