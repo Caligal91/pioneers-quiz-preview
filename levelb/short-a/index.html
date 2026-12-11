@@ -109,6 +109,15 @@ h1{font-size:clamp(28px,6vw,44px);margin:6px 0 4px;letter-spacing:-.03em;line-he
 .bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px}
 .bank .cube{--w:clamp(46px,11.5vw,58px);--h:clamp(46px,11.5vw,58px);--d:11px}.bank .f{font-size:clamp(24px,6vw,30px);padding:0}
 .bank .cube.used{opacity:.22;transform:scale(.88) translateY(6px);pointer-events:none}
+/* scramble + picture spell */
+.chk{background:linear-gradient(135deg,#3ee0a1,#18b97f);color:#05382a;height:46px;padding:0 26px;font-size:16px;box-shadow:0 8px 16px rgba(24,185,127,.4)}
+.chk:hover{background:linear-gradient(135deg,#5dedb6,#22c88b)}
+.bank.scr{margin:6px 0 18px}.bank.scr .cube{--w:clamp(52px,13vw,68px);--h:clamp(56px,14vw,72px);--d:12px}.bank.scr .f{font-size:clamp(28px,7vw,36px)}
+.tin{display:block;margin:6px auto 14px;width:min(320px,86%);height:58px;border-radius:16px;border:0;background:rgba(0,0,0,.26);box-shadow:inset 0 4px 10px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(255,255,255,.22);color:#fff;font:800 30px/1 inherit;text-align:center;letter-spacing:.06em;outline:none}
+.tin:focus{box-shadow:inset 0 4px 10px rgba(0,0,0,.35),inset 0 0 0 2.5px var(--gold)}
+.tin.no{animation:shake .4s linear;box-shadow:inset 0 0 0 2.5px var(--rose)}
+.tin.ok{box-shadow:inset 0 0 0 2.5px var(--mint);color:var(--mint)}
+.sent.clue{min-height:26px}
 /* mob quiz */
 .scene{position:relative;height:176px;border-radius:26px;overflow:hidden;margin-bottom:14px;background:linear-gradient(180deg,#7fdcff 0,#bdf0f0 62%,#d9f8e6 100%);box-shadow:0 14px 30px rgba(0,20,30,.28),inset 0 0 0 1.5px rgba(255,255,255,.5)}
 .scene::before{content:'';position:absolute;left:8%;top:22px;width:110px;height:30px;border-radius:99px;background:rgba(255,255,255,.85);box-shadow:60px 16px 0 -4px rgba(255,255,255,.8),230px -4px 0 6px rgba(255,255,255,.7);filter:blur(1px)}
@@ -180,7 +189,7 @@ h1{font-size:clamp(28px,6vw,44px);margin:6px 0 4px;letter-spacing:-.03em;line-he
   <nav class="more" id="moreTop" aria-label="More games"></nav>
   <span class="eyebrow">Level B · Short a · Games Arcade</span>
   <h1>Short a Games</h1>
-  <p class="sub">Three quick games to practise the short a sound. Earn gems, keep your hearts, collect stars.</p><div class="row"><button class="pill" id="hwel"></button></div>
+  <p class="sub">Five quick games to practise the short a sound. Earn gems, keep your hearts, collect stars.</p><div class="row"><button class="pill" id="hwel"></button></div>
   <div class="seg glass" id="seg">
    <button data-l="0">Emerging</button><button data-l="1" class="on">Consolidating</button><button data-l="2">Extending</button>
   </div>
@@ -189,6 +198,8 @@ h1{font-size:clamp(28px,6vw,44px);margin:6px 0 4px;letter-spacing:-.03em;line-he
    <button class="gcard glass" data-g="mine"><div class="art"><div class="cube m-stone"><div class="f">⛏️</div></div></div><div class="txt"><h3>Mine the Ore</h3><p>Read each block. Tap it, then tap again to mine it. Only short a blocks hold gems.</p></div><span class="go">Play</span></button>
    <button class="gcard glass" data-g="craft"><div class="art"><div class="cube m-dirt"><div class="f">🛠️</div></div></div><div class="txt"><h3>Craft the Word</h3><p>Listen to the word, then build it from letter cubes. Tap or type it.</p></div><span class="go">Play</span></button>
    <button class="gcard glass" data-g="mob"><div class="art"><div class="cube m-moss"><div class="f">🛡️</div></div></div><div class="txt"><h3>Slime Quiz</h3><p>Finish the sentence and build new ones. Wrong answers let the slime creep closer.</p></div><span class="go">Play</span></button>
+   <button class="gcard glass" data-g="scr"><div class="art"><div class="cube m-sand"><div class="f">🔀</div></div></div><div class="txt"><h3>Unscramble</h3><p>The letter cubes are mixed up. Listen to the word, then swap the cubes into the right order.</p></div><span class="go">Play</span></button>
+   <button class="gcard glass" data-g="pic"><div class="art"><div class="cube m-clay"><div class="f">🖼️</div></div></div><div class="txt"><h3>Picture Spell</h3><p>Look at the picture and spell the word. Lexi will not say it for you!</p></div><span class="go">Play</span></button>
   </div>
   <p class="foot">Reading games are silent: you read the words yourself. Spelling games and instructions use the Lexi voice.</p>
  </section>
@@ -223,8 +234,8 @@ function addGems(n){G.gems+=n;$('#gemn').textContent=G.gems;const g=$('#gc');g.c
 function fb(t,type=''){const e=$('#fb');if(!e)return;e.className='fb pop '+type;e.textContent=t}
 function burst(x,y,col,n=16){for(let i=0;i<n;i++){const s=document.createElement('i');const z=6+Math.random()*9;s.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:${z}px;height:${z}px;border-radius:3px;background:${col};z-index:999;pointer-events:none;box-shadow:0 2px 4px rgba(0,0,0,.2)`;document.body.appendChild(s);const a=Math.random()*Math.PI*2,d=40+Math.random()*70;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+30}px)) scale(.1) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:600+Math.random()*300,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}
 function flyGem(from,n=1){const r=from.getBoundingClientRect(),t=$('#gemico').getBoundingClientRect();const s=document.createElement('span');s.innerHTML=GEM;s.style.cssText=`position:fixed;left:${r.left+r.width/2-14}px;top:${r.top+r.height/2-14}px;width:28px;height:28px;z-index:999;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(40,200,255,.6))`;s.firstChild.setAttribute('width',28);s.firstChild.setAttribute('height',28);document.body.appendChild(s);s.animate([{transform:'translate(0,0) scale(.6)'},{transform:`translate(${(t.left-r.left)*.3}px,-60px) scale(1.4)`,offset:.35},{transform:`translate(${t.left-r.left-r.width/2+14}px,${t.top-r.top-r.height/2+14}px) scale(.8)`}],{duration:850,easing:'cubic-bezier(.4,.1,.3,1)'}).onfinish=()=>{s.remove();addGems(n)}}
-function resetGame(name){G.game=name;G.hearts=3;G.gems=0;G.done=0;G.total=0;G.locked=false;G.cur=null;G.hints=0;G.heardIntro=false;G.seen={};$('#gemn').textContent=0;renderHearts();setXP();$('#lvl').textContent=LV[G.level];$('#gtitle').textContent={mine:'Mine the Ore',craft:'Craft the Word',mob:'Slime Quiz'}[name]}
-function start(name){stopVoice();resetGame(name);show('play');({mine:mineInit,craft:craftInit,mob:mobInit})[name]()}
+function resetGame(name){G.game=name;G.hearts=3;G.gems=0;G.done=0;G.total=0;G.locked=false;G.cur=null;G.hints=0;G.heardIntro=false;G.seen={};$('#gemn').textContent=0;renderHearts();setXP();$('#lvl').textContent=LV[G.level];$('#gtitle').textContent={mine:'Mine the Ore',craft:'Craft the Word',mob:'Slime Quiz',scr:'Unscramble',pic:'Picture Spell'}[name]}
+function start(name){stopVoice();resetGame(name);show('play');({mine:mineInit,craft:craftInit,mob:mobInit,scr:scrInit,pic:picInit})[name]()}
 function finish(win){G.locked=true;const stars=win?(G.hearts>=3?3:2):1;setTimeout(()=>{show('results');$('#resbox').innerHTML=`<span class="eyebrow">${LV[G.level]} · ${$('#gtitle').textContent}</span><h2>${win?(stars===3?'Perfect run!':'Level complete!'):'Nice try!'}</h2><p class="sub" style="margin:0">${win?'You finished with '+G.hearts+' heart'+(G.hearts>1?'s':'')+' left.':'You ran out of hearts. Have another go!'}</p><div class="stars">${[1,2,3].map(i=>STAR.replace('<svg','<svg class="'+(i<=stars?'on':'')+'" style="animation-delay:'+(i*.25)+'s"')).join('')}</div><div class="stats"><div class="stat">${GEM} ${G.gems} gems</div><div class="stat">${HEART.replace('<svg','<svg style="fill:#ff5d73"')} ${G.hearts} / 3</div><div class="stat">${G.done} / ${G.total} done</div></div><div class="btns"><button class="btn p" id="again">Play again</button><button class="btn s" id="tolobby">Back to lobby</button></div>`;if(win){play('fx/win');ding();confetti();setTimeout(()=>tone(1319,.3,'sine',.06),200)}else{play('fx/t0');buzz()}$('#again').onclick=()=>start(G.game);$('#tolobby').onclick=toLobby},win?1300:1100)}
 function toLobby(){stopVoice();G.locked=true;show('lobby')}
 $('#gemico').innerHTML=GEM;renderHearts();
@@ -232,8 +243,8 @@ $('#back').onclick=toLobby;
 let welcomed=false;$$('#seg button').forEach(b=>b.onclick=()=>{if(!welcomed){welcomed=true;instr('lobby')}G.level=+b.dataset.l;$$('#seg button').forEach(x=>x.classList.toggle('on',x===b));$('#lvnote').textContent=LVNOTE[G.level];pop()});
 $('#lvnote').textContent=LVNOTE[G.level];
 const SEC=new URLSearchParams(location.search).get('g');
-if(SEC==='arcade'||SEC==='spelling'){const keep=SEC==='arcade'?['mine','mob']:['craft'];$$('.gcard').forEach(c=>{if(!keep.includes(c.dataset.g))c.style.display='none'});$('h1').textContent=SEC==='arcade'?'Short a Games Arcade':'Short a Spelling Word Games';$('.eyebrow').textContent='Level B · Short a · '+(SEC==='arcade'?'Reading games':'Spelling games');$('.lobby .sub,#lobby .sub').textContent=SEC==='arcade'?'Two reading games for the short a sound. Read the words yourself, no help from the voice! Earn gems, keep your hearts, collect stars.':'Listen to Lexi and build the spelling words from the lesson, plus a few new ones. Earn gems, keep your hearts, collect stars.'}
-if(SEC==='spelling'){LVNOTE[0]='Six of this week\'s spelling words.';LVNOTE[1]='Lesson spelling words plus a few new short a words like map, jam and tap.';LVNOTE[2]='Some lesson words plus longer short a words like crab, flag and snack.';$('#lvnote').textContent=LVNOTE[G.level]}
+if(SEC==='arcade'||SEC==='spelling'){const keep=SEC==='arcade'?['mine','mob']:['craft','scr','pic'];$$('.gcard').forEach(c=>{if(!keep.includes(c.dataset.g))c.style.display='none'});$('h1').textContent=SEC==='arcade'?'Short a Games Arcade':'Short a Spelling Word Games';$('.eyebrow').textContent='Level B · Short a · '+(SEC==='arcade'?'Reading games':'Spelling games');$('.lobby .sub,#lobby .sub').textContent=SEC==='arcade'?'Two reading games for the short a sound. Read the words yourself, no help from the voice! Earn gems, keep your hearts, collect stars.':'Three spelling games with the Lexi voice. Build, unscramble and picture-spell the words from the lesson, plus a few new ones. Earn gems, keep your hearts, collect stars.'}
+if(SEC==='spelling'){LVNOTE[0]='Short lesson spelling words (3 or 4 letters) with picture and sentence help.';LVNOTE[1]='Lesson spelling words plus a few new short a words like map, jam and tap.';LVNOTE[2]='Longer words like crab, flag and snack, with less help.';$('#lvnote').textContent=LVNOTE[G.level]}
 if(SEC==='arcade'){LVNOTE[0]='Short, one-beat words. 4 ore blocks, 2 choices per question.';LVNOTE[1]='Adds longer words and sentences. 6 ore blocks, 3 choices.';LVNOTE[2]='Two-beat words, tricky look-alikes, longer sentences. 8 ore blocks.';$('#lvnote').textContent=LVNOTE[G.level]}
 $('#hwel').innerHTML=SPK+' Hear instructions';$('#hwel').onclick=()=>instr('lobby');
 $$('.gcard').forEach(c=>c.onclick=()=>{pop();start(c.dataset.g)});
@@ -351,6 +362,119 @@ document.addEventListener('keydown',e=>{
  if(G.game!=='craft'||G.locked||!$('#play').classList.contains('on')||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='Backspace'){if(G.placed.length){G.letters[G.placed.pop()].used=false;pop();craftDraw()}e.preventDefault();return}
  if(/^[a-z]$/i.test(e.key)){const i=G.letters.findIndex(l=>!l.used&&l.ch===e.key.toLowerCase());if(i>=0)craftAdd(i);else{buzz()}}
+});
+
+
+/* ---------- 4. Unscramble ---------- */
+function scrInit(){
+ const all=[...SPELL,...EXTRA_S,...EXTRA_L];
+ const ok=[r=>r.w.length>=3&&r.w.length<=4,r=>r.w.length>=4&&r.w.length<=5,r=>r.w.length>=4];
+ let pool=shuffle(all.filter(ok[G.level]));
+ if(G.level===2)pool=[...shuffle(pool.filter(r=>r.w.length>=5)),...shuffle(pool.filter(r=>r.w.length<5))];
+ G.rounds=pool.slice(0,[5,6,6][G.level]);G.total=G.rounds.length;scrRound();
+}
+function scrMix(w){let a;do{a=shuffle(w.split(''))}while(a.join('')===w);return a}
+function scrRound(){
+ const r=G.rounds[G.done];G.cur=r;G.locked=false;G.sel=null;G.hintUsed=false;G.arr=scrMix(r.w);G.picShown=G.level<2;
+ stage.innerHTML=`<div class="fb" id="fb">Word ${G.done+1} of ${G.total}. Listen, then put the letters in the right order.</div><div class="panel glass table"><div class="tile" id="tile">${G.picShown?r.e:'🔊'}</div><div class="row"><button class="pill" id="hw">${SPK} Hear word</button><button class="pill" id="hs">${SPK} Hear sentence</button><button class="pill" id="hint">💡 Hint</button><button class="pill" id="hi">${SPK} Instructions</button></div><div class="bank scr" id="scr"></div><div class="row"><button class="pill chk" id="chk">✔ Check</button></div></div>`;
+ $('#hw').onclick=()=>sayWord(r.w);$('#hs').onclick=()=>saySent(r.w);$('#hi').onclick=()=>instr('scr');$('#hint').onclick=scrHint;$('#chk').onclick=scrCheck;
+ $('#scr').onclick=e=>{const c=e.target.closest('.cube');if(!c||G.locked)return;const i=+c.dataset.i;
+  if(G.sel===null){G.sel=i;pop()}else if(G.sel===i){G.sel=null;pop()}else{const t=G.arr[i];G.arr[i]=G.arr[G.sel];G.arr[G.sel]=t;G.sel=null;pop()}
+  scrDraw()};
+ scrDraw();
+ setTimeout(async()=>{if(G.game!=='scr'||G.cur!==r)return;if(!G.heardIntro){G.heardIntro=true;await instr('scr')}if(G.cur===r&&G.game==='scr')sayWord(r.w)},350);
+}
+function scrDraw(cls){$('#scr').innerHTML=G.arr.map((ch,i)=>cube(ch,{cls:'can'+(G.sel===i?' sel':'')+(cls?' '+cls:''),attr:`data-i="${i}"`,mat:cls==='m-mint'?'mint':MATS[i%MATS.length]})).join('')}
+async function scrCheck(){
+ if(G.locked||G.game!=='scr')return;G.locked=true;const w=G.cur.w;
+ if(G.arr.join('')===w){
+  $$('#scr .cube').forEach((c,k)=>setTimeout(()=>{c.classList.add('m-mint');tone(600+k*90,.12,'sine',.05)},k*90));
+  await wait(w.length*90+80);ding();const rc=$('#scr').getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+20,'#6ee7b0',22);
+  $('#tile').textContent=G.cur.e;saySent(w);addGems(G.hintUsed?1:2);G.done++;setXP();fb('Unscrambled! '+G.cur.s,'good');await wait(1500);
+  if(G.done>=G.total)finish(true);else scrRound();
+ }else{
+  const right=G.arr.filter((c,k)=>c===w[k]).length;
+  buzz();$$('#scr .cube').forEach(c=>c.classList.add('shake'));loseHeart();retry();
+  fb(`Not quite. ${right} of ${w.length} letters are in the right place. Listen again and have another go.`,'bad');await wait(650);
+  G.sel=null;scrDraw();G.locked=false;if(G.hearts===0){G.locked=true;finish(false)}
+ }
+}
+function scrHint(){
+ if(G.locked||G.game!=='scr')return;const w=G.cur.w;G.hintUsed=true;
+ if(!G.picShown){G.picShown=true;$('#tile').textContent=G.cur.e;fb('Hint used: here is the picture.');return}
+ const k=G.arr.findIndex((c,i)=>c!==w[i]);if(k<0){fb('All the letters look right. Press Check!');return}
+ const j=G.arr.findIndex((c,i)=>i>k&&c===w[k]);const t=G.arr[k];G.arr[k]=G.arr[j];G.arr[j]=t;G.sel=null;scrDraw();
+ fb('Hint used: the letter "'+w[k]+'" goes in spot '+(k+1)+'.');
+}
+
+/* ---------- 5. Picture Spell (no word voice) ---------- */
+const PICW=['map','jam','tap','clap','crab','flag','hand','bats','camp','snack','black'];
+function picInit(){
+ const all=[...SPELL,...EXTRA_S,...EXTRA_L];const get=w=>{const r=all.find(x=>x.w===w);return w==='bats'?{...r,e:'🦇🦇'}:r};
+ const rs=PICW.map(get);
+ const ok=[r=>r.w.length<=4,r=>true,r=>r.w.length>=4];
+ let pool=shuffle(rs.filter(ok[G.level]));
+ if(G.level===2)pool=[...shuffle(pool.filter(r=>r.w.length>=5)),...shuffle(pool.filter(r=>r.w.length<5))];
+ G.rounds=pool.slice(0,[5,6,6][G.level]);G.total=G.rounds.length;picRound();
+}
+function picRound(){
+ const r=G.rounds[G.done];G.cur=r;G.locked=false;G.hintUsed=false;G.hintN=0;const w=r.w;G.typeMode=G.level===2;
+ const blank=r.s.replace(new RegExp('\\b'+w+'\\b','i'),'<b id="blank"></b>');G.shown=(r.s.match(new RegExp('\\b'+w+'\\b','i'))||[w])[0];G.blankS=blank;
+ let body;
+ if(G.typeMode){body=`<input class="tin" id="tin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="${w.length+2}" aria-label="Type the word"><div class="row"><button class="pill chk" id="chk">✔ Check</button></div>`}
+ else{
+  const extra=[1,3][G.level];const pool=shuffle('eiouabcdfghjklmnprstwy'.split('').filter(c=>!w.includes(c)));
+  G.letters=shuffle([...w.split(''),...pool.slice(0,extra)]).map(ch=>({ch,used:false}));G.placed=[];
+  body=`<div class="slots" id="slots">${w.split('').map((_,k)=>`<div class="slot" data-k="${k}"></div>`).join('')}</div><div class="bank" id="bank">${G.letters.map((l,i)=>cube(l.ch,{cls:'can',attr:`data-i="${i}"`,mat:MATS[i%MATS.length]})).join('')}</div>`}
+ stage.innerHTML=`<div class="fb" id="fb">Picture ${G.done+1} of ${G.total}. Look at the picture and spell the word. Lexi will not say it!</div><div class="panel glass table"><div class="tile"${[...r.e].length>1?' style="font-size:46px;letter-spacing:-6px"':''}>${r.e}</div><div class="sent clue" id="sent">${G.level===0?blank:''}</div><div class="row"><button class="pill" id="hint">💡 Hint</button><button class="pill" id="hi">${SPK} Instructions</button></div>${body}</div>`;
+ G.hintN=G.level===0?1:0;
+ $('#hi').onclick=()=>instr('pic');$('#hint').onclick=picHint;
+ if(G.typeMode){const t=$('#tin');$('#chk').onclick=picCheck;t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();picCheck()}};setTimeout(()=>{try{t.focus({preventScroll:true})}catch(e){}},400)}
+ else{
+  $('#bank').onclick=e=>{const c=e.target.closest('.cube');if(c)picAdd(+c.dataset.i)};
+  $('#slots').onclick=e=>{const s=e.target.closest('.slot');if(s&&!G.locked){const k=+s.dataset.k;while(G.placed.length>k){G.letters[G.placed.pop()].used=false}pop();picDraw()}};
+ }
+ setTimeout(async()=>{if(G.game!=='pic'||G.cur!==r)return;if(!G.heardIntro){G.heardIntro=true;await instr('pic')}},350);
+}
+function picDraw(){$$('#slots .slot').forEach((s,k)=>{const i=G.placed[k];s.textContent=i!=null?G.letters[i].ch:'';s.className='slot'+(i!=null?' filled':'')});$$('#bank .cube').forEach((c,i)=>c.classList.toggle('used',G.letters[i].used))}
+function picAdd(i){
+ if(G.locked||G.letters[i].used||G.placed.length>=G.cur.w.length)return;
+ G.letters[i].used=true;G.placed.push(i);pop();picDraw();
+ if(G.placed.length===G.cur.w.length)picCheck();
+}
+async function picCheck(){
+ if(G.locked||G.game!=='pic')return;const w=G.cur.w;
+ const got=G.typeMode?$('#tin').value.trim().toLowerCase():G.placed.map(i=>G.letters[i].ch).join('');
+ if(!G.typeMode&&got.length<w.length)return;
+ if(G.typeMode&&!got){fb('Type the word first, then press Check.');return}
+ G.locked=true;
+ if(got===w){
+  if(G.typeMode)$('#tin').classList.add('ok');else $$('#slots .slot').forEach((s,k)=>setTimeout(()=>{s.classList.add('ok');tone(600+k*90,.12,'sine',.05)},k*90));
+  await wait(w.length*90+80);ding();const rc=(G.typeMode?$('#tin'):$('#slots')).getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+20,'#6ee7b0',22);
+  const b=$('#blank');$('#sent').innerHTML=G.blankS;const bb=$('#blank');if(bb)bb.outerHTML='<b class="ok">'+G.shown+'</b>';
+  cheer();addGems(G.hintUsed?1:2);G.done++;setXP();fb('Yes! The word is "'+w+'". '+G.cur.s,'good');await wait(1900);
+  if(G.done>=G.total)finish(true);else picRound();
+ }else{
+  buzz();if(G.typeMode)$('#tin').classList.add('no');else $$('#slots .slot').forEach(s=>s.classList.add('no'));loseHeart();retry();
+  fb('Not quite. Look at the picture and have another go. Try the Hint if you need it.','bad');await wait(650);
+  if(G.typeMode){$('#tin').classList.remove('no');try{$('#tin').focus({preventScroll:true})}catch(e){}}
+  else{G.letters.forEach(l=>l.used=false);G.placed=[];picDraw()}
+  G.locked=false;if(G.hearts===0){G.locked=true;finish(false)}
+ }
+}
+function picHint(){
+ if(G.locked||G.game!=='pic')return;const w=G.cur.w;G.hintUsed=true;
+ if(G.hintN===0){G.hintN=1;$('#sent').innerHTML=G.blankS;fb('Hint used: read the sentence. Which word fits the picture?');return}
+ if(G.typeMode){const t=$('#tin');let k=0;while(k<w.length&&t.value.toLowerCase()[k]===w[k])k++;const n=Math.min(w.length-1,k+1);t.value=w.slice(0,n);fb('Hint used: the word starts with "'+w.slice(0,n)+'".');t.focus();return}
+ let bad=false;G.placed.forEach((i,k)=>{if(G.letters[i].ch!==w[k])bad=true});
+ if(bad){G.letters.forEach(l=>l.used=false);G.placed=[]}
+ const next=w[G.placed.length],i=G.letters.findIndex(l=>!l.used&&l.ch===next);
+ if(i>=0){picAdd(i);fb('Hint used: the next letter is "'+next+'".')}
+}
+document.addEventListener('keydown',e=>{
+ if(G.game!=='pic'||G.typeMode||G.locked||!$('#play').classList.contains('on')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Backspace'){if(G.placed.length){G.letters[G.placed.pop()].used=false;pop();picDraw()}e.preventDefault();return}
+ if(/^[a-z]$/i.test(e.key)){const i=G.letters.findIndex(l=>!l.used&&l.ch===e.key.toLowerCase());if(i>=0)picAdd(i);else{buzz()}}
 });
 
 /* ---------- 3. Slime Quiz ---------- */

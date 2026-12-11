@@ -68,6 +68,14 @@ h1{margin:4px 0 6px;font-size:clamp(26px,5vw,38px);line-height:1.05;font-weight:
 .card[data-g=obby] .art{background:linear-gradient(150deg,#3a7bff,#7c5cff)}
 .card[data-g=coins] .art{background:linear-gradient(150deg,#ffb020,#ff4fd8)}
 .card[data-g=tower] .art{background:linear-gradient(150deg,#19d3a2,#3ab0ff)}
+.card[data-g=letters] .art{background:linear-gradient(150deg,#ff7a3d,#ffcf4d)}
+.tin3{display:block;margin:12px auto 6px;width:min(300px,100%);height:60px;border-radius:18px;border:1.5px solid var(--line);background:rgba(0,0,0,.28);color:#fff;font:900 30px/1 inherit;text-align:center;letter-spacing:.14em;outline:none}
+.tin3:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,200,61,.3)}
+.tin3.bad{border-color:var(--red);animation:shake .4s}
+.tin3.good{border-color:var(--lime);color:var(--lime)}
+.mword{font-size:clamp(38px,9vw,56px);font-weight:900;letter-spacing:.14em;text-align:center;margin:6px 0 4px;display:flex;align-items:center;justify-content:center;gap:2px 0;flex-wrap:wrap}
+.mword .gapslot{min-width:1.1em;padding:0 8px;margin:0 4px;letter-spacing:0}
+.mpic{font-size:clamp(54px,14vw,78px);text-align:center;line-height:1.1;margin-top:4px}
 .card .txt{padding:14px 16px 16px}
 .card h3{margin:0 0 4px;font-size:19px;font-weight:900}
 .card p{margin:0 0 10px;color:var(--mute);font-size:13.5px;font-weight:700;line-height:1.35}
@@ -256,6 +264,7 @@ h2 u{text-decoration:none;color:var(--lime);border-bottom:3px solid rgba(182,255
     <button class="card" data-g="obby"><div class="art"><svg viewBox="0 0 132 88"><defs><linearGradient id="la" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa23c"/><stop offset="1" stop-color="#ff3d4e"/></linearGradient></defs><rect x="0" y="70" width="132" height="18" rx="4" fill="url(#la)"/><rect x="6" y="52" width="34" height="9" rx="4.5" fill="#a9c4ff"/><rect x="48" y="42" width="34" height="9" rx="4.5" fill="#d6ff8a"/><rect x="92" y="30" width="34" height="9" rx="4.5" fill="#ffe58a"/><rect x="55" y="18" width="12" height="11" rx="3.5" fill="#ffd466"/><rect x="53" y="29" width="16" height="9" rx="3" fill="#2f6cff"/><rect x="54" y="37" width="6" height="5" rx="2" fill="#7bdc2a"/><rect x="62" y="37" width="6" height="5" rx="2" fill="#7bdc2a"/></svg></div><div class="txt"><h3>Obby Run</h3><p>Read each question and tap to jump to the next platform. Wrong answer and you fall in the lava!</p><span class="tag">9 jumps · reading</span></div></button>
     <button class="card" data-g="coins"><div class="art"><svg viewBox="0 0 132 88"><defs><radialGradient id="ca" cx=".35" cy=".3"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffd54a"/><stop offset="1" stop-color="#e18a00"/></radialGradient></defs><circle cx="40" cy="50" r="26" fill="url(#ca)"/><circle cx="40" cy="50" r="18" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><text x="40" y="60" text-anchor="middle" font-size="28" font-weight="900" fill="#8a5200" font-family="system-ui">a</text><circle cx="92" cy="38" r="22" fill="url(#ca)"/><circle cx="92" cy="38" r="15" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><text x="92" y="47" text-anchor="middle" font-size="24" font-weight="900" fill="#8a5200" font-family="system-ui">a</text><path d="M18 18l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#fff" fill-opacity=".85"/></svg></div><div class="txt"><h3>Coin Rush</h3><p>Read each coin and grab only the short a ones before the timer runs out.</p><span class="tag">Beat the clock · reading</span></div></button>
     <button class="card" data-g="tower"><div class="art"><svg viewBox="0 0 132 88"><rect x="30" y="64" width="72" height="18" rx="6" fill="#5aa9ff"/><rect x="38" y="44" width="56" height="18" rx="6" fill="#ff6bdc"/><rect x="46" y="24" width="40" height="18" rx="6" fill="#b6ff4d"/><g fill="#fff" fill-opacity=".5"><circle cx="48" cy="62" r="2.6"/><circle cx="66" cy="62" r="2.6"/><circle cx="84" cy="62" r="2.6"/><circle cx="54" cy="42" r="2.6"/><circle cx="78" cy="42" r="2.6"/><circle cx="58" cy="22" r="2.6"/><circle cx="74" cy="22" r="2.6"/></g></svg></div><div class="txt"><h3>Brick Tower</h3><p>Listen, then spell words with bricks or type them, and build sentences to finish the tower.</p><span class="tag">8 bricks · spelling</span></div></button>
+    <button class="card" data-g="letters"><div class="art"><svg viewBox="0 0 132 88"><rect x="6" y="26" width="30" height="36" rx="8" fill="#fff" fill-opacity=".92"/><rect x="42" y="26" width="30" height="36" rx="8" fill="#fff" fill-opacity=".92"/><rect x="78" y="26" width="30" height="36" rx="8" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/><text x="21" y="53" text-anchor="middle" font-size="26" font-weight="900" fill="#8a4a00" font-family="system-ui">c</text><text x="57" y="53" text-anchor="middle" font-size="26" font-weight="900" fill="#8a4a00" font-family="system-ui">r</text><text x="93" y="53" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="system-ui">?</text><text x="121" y="53" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="system-ui">b</text></svg></div><div class="txt"><h3>Missing Letter</h3><p>Listen to the word, then fill in the missing letters to jump to the next platform.</p><span class="tag">9 jumps · spelling</span></div></button>
    </div>
   </section>
   <section id="game" class="screen"><div id="stage" class="stage"></div><div id="panel" class="panel glass"></div></section>
@@ -289,7 +298,7 @@ const INS=(k,label)=>`<button class="hear sm" data-ins="${k}">🔊 ${label||'Ins
 function wireIns(root,k){const b=root.querySelector('[data-ins]');if(b)b.onclick=()=>instr(b.dataset.ins);if(k&&!said[k]){said[k]=1;const g=G;setTimeout(()=>{if(G===g&&g.alive)instr(k)},350);return true}return false}
 const introThen=async(k,fn)=>{const g=G;if(!said[k]){said[k]=1;await instr(k)}if(G===g&&g&&g.alive)fn()};
 const alive=async ms=>{const g=G;await wait(ms);return !!g&&G===g&&g.alive};
-function startGame(id){endGame();last=id;said={};G={id,alive:true,timers:[]};$('#game').dataset.g=id;show('game');({obby,coins:coinsGame,tower})[id]()}
+function startGame(id){endGame();last=id;said={};G={id,alive:true,timers:[]};$('#game').dataset.g=id;show('game');({obby:()=>obby(),letters:()=>obby('letters'),coins:coinsGame,tower})[id]()}
 $('#back').onclick=()=>{endGame();show('lobby')};$('#hwel').innerHTML='🔊 Hear instructions';$('#hwel').onclick=()=>instr('olobby');
 $$('.card').forEach(c=>c.onclick=()=>startGame(c.dataset.g));
 function drawLevels(){$('#levels').innerHTML=LV.map((n,i)=>`<button class="lvchip${i===L?' on':''}" data-lv="${i}"><span class="dots">${'<i></i>'.repeat(i+1)}</span>${n}</button>`).join('');$$('.lvchip').forEach(b=>b.onclick=()=>{if(!welcomed){welcomed=true;instr('olobby')}L=+b.dataset.lv;pop();drawLevels()})}
@@ -304,7 +313,8 @@ function results(o){endGame();const st=o.stars,xg=30+st*10;addXP(xg);
  show('results');$('#again').onclick=()=>startGame(last);$('#tolobby').onclick=()=>show('lobby');
  if(st>=2){play('fx/win');setTimeout(()=>confetti(),350);ding()}else{play('fx/t0');pop()}}
 /* ================= GAME 1: OBBY RUN ================= */
-function obby(){
+function obby(mode){
+ const LET=mode==='letters';
  const N=9,STEP=170,PW=120,hs=[0,16,4,22,8,18,2,20,10,14].map(v=>92+v);
  const X=i=>40+i*STEP,AX=i=>X(i)+PW/2-22;
  stage.className='stage';stage.style.height='300px';
@@ -319,7 +329,7 @@ function obby(){
  const picPool=shuffle(Object.keys(SHORT_A)),gapPool=shuffle(GAPS),miniPool=shuffle(MINI);let pi=0,gi=0,mi=0;
  const types=['pic','gap','read'];
  const optBtn=(w,ok,inner)=>`<button class="opt${inner?' pic':''}" data-ok="${ok?1:0}" data-w="${w}">${inner||w}</button>`;
- function ask(){busy=false;const t=types[p%3],n=L+2;let body;const ik={pic:'opic',gap:'ogap',read:'oread'}[t];
+ function ask(){busy=false;if(LET)return askLetters();const t=types[p%3],n=L+2;let body;const ik={pic:'opic',gap:'ogap',read:'oread'}[t];
   if(t==='pic'){const w=picPool[pi++%picPool.length];
    const opts=shuffle([[w,SHORT_A[w],1],...shuffle(Object.keys(NOT_A)).slice(0,n-1).map(k=>[k,NOT_A[k],0])]);
    body=`<h2>Which one has the <u>short a</u> sound?</h2><p class="hint">Say each word in your head. Look for the “a” in <b>cat</b>. Tap the picture.</p><div class="opts">${opts.map(o=>optBtn(o[0],o[2],`<span class="em">${o[1]}</span><b>${o[0]}</b>`)).join('')}</div>`}
@@ -330,10 +340,27 @@ function obby(){
   panel.innerHTML=head('Obby Run',dotsRow(N,p))+body;
   const hd=panel.querySelector('h2');hd.insertAdjacentHTML('afterend',INS(ik));wireIns(panel,ik);
   $$('#panel .opt').forEach(b=>b.onclick=()=>pick(b))}
+ const LW=shuffle([...SPELL,...EXTRA_S,...EXTRA_L].filter(r=>L===0?r.w.length>=3&&r.w.length<=4:L===1?r.w.length>=3:r.w.length>=4));let li=0;
+ function askLetters(){
+  const r=LW[li++%LW.length],w=r.w,ap=w.indexOf('a');let gaps;
+  if(L===0)gaps=[ap];else if(L===1){const k=Math.floor(Math.random()*w.length);gaps=[k]}else{let k;do{k=Math.floor(Math.random()*w.length)}while(k===ap);gaps=[ap,k].sort((a,b)=>a-b)}
+  const ans=gaps.map(k=>w[k]).join('');
+  window.__ans=ans;
+  const wd=w.split('').map((c,k)=>gaps.includes(k)?`<span class="gapslot" data-g="${gaps.indexOf(k)}">?</span>`:`<span>${c}</span>`).join('');
+  let ctl;
+  if(L===2){ctl=`<input class="tin3" id="tin" type="text" maxlength="2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the missing letters"><div style="text-align:center;margin-top:8px"><button class="btn primary" id="chk">Check</button></div>`}
+  else{const n=L===0?3:4;let others;if(L===0)others=shuffle('eiou'.split('')).slice(0,n-1);else others=shuffle('abcdefghijklmnoprstuwy'.split('').filter(c=>c!==ans)).slice(0,n-1);
+   ctl='<div class="opts">'+shuffle([ans,...others]).map(o=>optBtn(o,o===ans)).join('')+'</div>'}
+  panel.innerHTML=head('Missing Letter',dotsRow(N,p))+`<h2>${L===2?'Type the two missing letters.':'Which letter is missing?'}</h2><div class="mpic">${r.e}</div><div class="mword" id="mw">${wd}</div><div style="text-align:center"><button class="hear sm" id="hw">🔊 Hear word</button> ${INS('olet')}</div>`+ctl;
+  wireIns(panel,null);$('#hw').onclick=()=>sayWord(w);
+  const g=G;introThen('olet',()=>{if(G===g)sayWord(w)});
+  if(L===2){const t=$('#tin'),go=()=>{if(busy)return;const v=t.value.trim().toLowerCase();if(v.length<2){return}busy=true;stopVoice();t.disabled=true;$$('#mw .gapslot').forEach((e,k)=>{e.textContent=ans[k];e.classList.add(v===ans?'good':'bad')});t.classList.add(v===ans?'good':'bad');resolve(v===ans)};$('#chk').onclick=go;t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};setTimeout(()=>{try{t.focus({preventScroll:true})}catch(e){}},300)}
+  else $$('#panel .opt').forEach(b=>b.onclick=()=>pick(b))}
+ async function resolve(ok){if(ok){ding();cheer();if(!await alive(450))return;await jump()}else{buzz();retry();if(!await alive(650))return;await fall()}}
  async function pick(b){if(busy)return;busy=true;const ok=b.dataset.ok==='1';stopVoice();
   $$('#panel .opt').forEach(o=>{o.disabled=true;if(o.dataset.ok==='1'&&!ok)o.classList.add('reveal')});b.classList.add(ok?'good':'bad');
-  const gs=$('#gs');if(gs){gs.textContent=b.dataset.w;gs.classList.add(ok?'good':'bad')}
-  if(ok){ding();cheer();if(!await alive(450))return;await jump()}else{buzz();retry();if(!await alive(650))return;await fall()}}
+  const gs=$('#gs')||$('#mw .gapslot');if(gs){gs.textContent=b.dataset.w;gs.classList.add(ok?'good':'bad')}
+  resolve(ok)}
  function floatTxt(t,x,y){const d=document.createElement('div');d.className='fl';d.textContent=t;d.style.left=x+'px';d.style.bottom=y+'px';world.appendChild(d);setTimeout(()=>d.remove(),1000)}
  async function jump(){const g=G,x0=AX(p),y0=hs[p],x1=AX(p+1),y1=hs[p+1];cam(p+1);
   const a=av.animate([{transform:tf(x0,y0,0,1,1),offset:0,easing:'ease-out'},{transform:tf((x0+x1)/2,Math.max(y0,y1)+82,-8,1,1.04),offset:.5,easing:'ease-in'},{transform:tf(x1,y1,0,1.12,.88),offset:.88},{transform:tf(x1,y1,0,1,1),offset:1}],{duration:800,fill:'forwards'});
@@ -441,7 +468,7 @@ function tower(){
  }
  round(0)}
 const SEC=new URLSearchParams(location.search).get('g');
-if(SEC==='arcade'||SEC==='spelling'){const keep=SEC==='arcade'?['obby','coins']:['tower'];$$('.card[data-g]').forEach(c=>{if(!keep.includes(c.dataset.g))c.style.display='none'});$('.hero h1').textContent=SEC==='arcade'?'Obby Games':'Obby Spelling';$('.hero .eyebrow').textContent='Level B · Short a · '+(SEC==='arcade'?'Reading games':'Spelling games');$('.hero p').textContent=SEC==='arcade'?'Two reading games for the short a sound. Read the words yourself, no help from the voice! Wrong answers? Watch out for the lava!':'Listen to Lexi, then spell the words and build the tower.'}
+if(SEC==='arcade'||SEC==='spelling'){const keep=SEC==='arcade'?['obby','coins']:['tower','letters'];$$('.card[data-g]').forEach(c=>{if(!keep.includes(c.dataset.g))c.style.display='none'});$('.hero h1').textContent=SEC==='arcade'?'Obby Games':'Obby Spelling';$('.hero .eyebrow').textContent='Level B · Short a · '+(SEC==='arcade'?'Reading games':'Spelling games');$('.hero p').textContent=SEC==='arcade'?'Two reading games for the short a sound. Read the words yourself, no help from the voice! Wrong answers? Watch out for the lava!':'Two spelling games with the Lexi voice: fill in the missing letters to jump across the lava, and build the brick tower. Wrong answers? Watch out for the lava!'}
 (function(){const q=(SEC==='arcade'||SEC==='spelling')?'?g='+SEC:'';const L=[['Block World','index.html'],['Pet Park','pets.html'],['Obby','obby.html']];$('#moreTop').innerHTML='<span>More games</span>'+L.map(l=>`<a href="./${l[1]}${q}"${location.pathname.endsWith(l[1])?' class="cur"':''}>${l[0]}</a>`).join('')})();
 </script>
 </body>

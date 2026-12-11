@@ -123,6 +123,18 @@ h1{font-size:clamp(30px,6.4vw,48px);margin:8px 0 4px;letter-spacing:-.03em;line-
 .egg.no .eg{filter:hue-rotate(-40deg) saturate(1.3)}
 .egg.dead{opacity:.32;filter:grayscale(.6) drop-shadow(0 6px 6px rgba(110,70,180,.12));pointer-events:none}
 .egg.fade{opacity:0;transform:scale(.7);pointer-events:none}
+/* ===== 4. Which Spelling + 5. Type the Sentence ===== */
+.tin2{display:block;width:100%;max-width:640px;margin:8px auto 12px;height:58px;border-radius:18px;border:0;padding:0 18px;background:#fff;box-shadow:inset 0 0 0 2px rgba(139,108,255,.35),0 6px 0 rgba(139,108,255,.2);color:var(--ink);font:800 clamp(18px,4.6vw,24px)/1 inherit;outline:none}
+.tin2:focus{box-shadow:inset 0 0 0 3px var(--purple),0 6px 0 rgba(139,108,255,.2)}
+.tin2.no{animation:shake .4s linear}
+.skel{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin:2px 0 8px}
+.skel i{display:inline-block;height:12px;border-radius:7px;background:rgba(139,108,255,.3)}
+.wcnt{text-align:center;font-weight:800;color:var(--ink2);margin:2px 0 8px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 10px;min-height:44px}
+.wchip{padding:8px 14px;border-radius:14px;font-weight:800;font-size:clamp(16px,4.2vw,20px);background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(139,108,255,.25)}
+.wchip.ok{background:#c9f7e6;color:#0b5a41;box-shadow:0 4px 0 #6dd9b0}
+.wchip.no{background:#ffd6dc;color:#8a1630;box-shadow:0 4px 0 #f0889b;animation:shake .4s linear}
+.chk{background:linear-gradient(180deg,#5eeab8,#2fc896);color:#073f2e;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.05),0 4px 0 #17b383;height:46px;padding:0 26px;font-size:16px}
 /* ===== 2. Pet Shop ===== */
 .shopTop{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:6px}
 .shopTop .pet{width:clamp(96px,26vw,138px);flex:0 0 auto}
@@ -197,7 +209,7 @@ h1{font-size:clamp(30px,6.4vw,48px);margin:8px 0 4px;letter-spacing:-.03em;line-
    <div>
     <nav class="more top" id="moreTop" aria-label="More games"></nav><span class="eyebrow">Level B · Short a · Games Arcade</span>
     <h1>Pet Park</h1>
-    <p class="sub">Three cosy games to practise the short a sound. Hatch pets, shop for treats and feed a hungry friend. Earn coins and keep your hearts.</p><div class="row" style="justify-content:flex-start;margin:0 0 14px"><button class="pill" id="hwel"></button></div>
+    <p class="sub">Five cosy games to practise the short a sound. Hatch pets, shop for treats, spot the right spelling, type sentences and feed a hungry friend. Earn coins and keep your hearts.</p><div class="row" style="justify-content:flex-start;margin:0 0 14px"><button class="pill" id="hwel"></button></div>
    </div>
    <div id="heroPet"></div>
   </div>
@@ -209,6 +221,8 @@ h1{font-size:clamp(30px,6.4vw,48px);margin:8px 0 4px;letter-spacing:-.03em;line-
    <button class="gcard glass" data-g="hatch"><div class="art"><div class="ico" style="--i1:#ffe0ee;--i2:#ff9ec4;--i3:#e0679b">🥚</div></div><div class="txt"><h3>Hatch the Egg</h3><p>Read the sentence, then tap the egg with the missing word. The right egg hatches a new pet.</p></div><span class="go">Play</span></button>
    <button class="gcard glass" data-g="shop"><div class="art"><div class="ico" style="--i1:#e2d6ff;--i2:#b69cff;--i3:#8d70e6">🛍️</div></div><div class="txt"><h3>Pet Shop</h3><p>Listen to the word, then spell it with letter bubbles. Tap or type. Spell it to buy the treat.</p></div><span class="go">Play</span></button>
    <button class="gcard glass" data-g="feed"><div class="art"><div class="ico" style="--i1:#c9f5e5;--i2:#7ee0bb;--i3:#3cb98c">🥣</div></div><div class="txt"><h3>Feed the Pet</h3><p>Read each bowl. Only short a words are on the menu. Feed the right ones and watch your pet grow.</p></div><span class="go">Play</span></button>
+   <button class="gcard glass" data-g="wsp"><div class="art"><div class="ico" style="--i1:#d7efff;--i2:#7fcbff;--i3:#3b9ee0">🔍</div></div><div class="txt"><h3>Which Spelling?</h3><p>Listen to the word, then tap the one spelled the right way. Careful, some look almost right!</p></div><span class="go">Play</span></button>
+   <button class="gcard glass" data-g="sent"><div class="art"><div class="ico" style="--i1:#fff0c4;--i2:#ffd36e;--i3:#e9a418">⌨️</div></div><div class="txt"><h3>Type the Sentence</h3><p>Listen to the whole sentence, then type it. Green words are right, red words need another try.</p></div><span class="go">Play</span></button>
   </div>
   <p class="foot">Reading games are silent: you read the words yourself. Spelling games and instructions use the Lexi voice.</p>
  </section>
@@ -249,7 +263,7 @@ function loseHeart(){G.hearts=Math.max(0,G.hearts-1);renderHearts();const el=$('
 function setXP(){$('#xp').style.width=(G.total?Math.round(G.done/G.total*100):0)+'%'}
 function addCoins(n){G.coins+=n;$('#coinn').textContent=G.coins;const g=$('#gc');g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')}
 function fb(t,type=''){const e=$('#fb');if(!e)return;e.className='fb pop '+type;e.textContent=t;e.removeAttribute('data-clip')}
-const IT={hatch:'Read the sentence. Tap the egg that holds the missing word.',shop:'Listen to the word, then spell it. Tap the letters in order.',feed:'Read each bowl. Feed your pet only the words with the short a sound, like in cat.'};
+const IT={hatch:'Read the sentence. Tap the egg that holds the missing word.',shop:'Listen to the word, then spell it. Tap the letters in order.',wsp:'Listen to the word. Then tap the one that is spelled the right way.',sent:'Listen to the sentence, then type it. Green words are right. Red words need another try.',feed:'Read each bowl. Feed your pet only the words with the short a sound, like in cat.'};
 /* instruction message: read aloud once per game by Lexi, tap the message to hear it again */
 function fbI(key,text){const e=$('#fb');if(!e)return;e.className='fb pop';e.textContent=text||IT[key];e.dataset.clip=key;if(!G.said[key]){G.said[key]=1;setTimeout(()=>{if(G.game&&$('#fb')===e&&e.dataset.clip===key)instr(key)},400)}}
 /* tap the message to hear the instructions again */
@@ -258,10 +272,10 @@ function burst(x,y,cols=['#ffc93d','#ff6fa8','#8b6cff','#36d6a0','#5cc8ff'],n=18
 function flyCoin(from,n=1){const r=from.getBoundingClientRect(),t=$('#coinico').getBoundingClientRect();const s=document.createElement('span');s.innerHTML=COIN;s.style.cssText=`position:fixed;left:${r.left+r.width/2-14}px;top:${r.top+r.height/2-14}px;width:28px;height:28px;z-index:999;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(233,164,24,.6))`;s.firstChild.setAttribute('width',28);s.firstChild.setAttribute('height',28);document.body.appendChild(s);A(s,[{transform:'translate(0,0) scale(.6)'},{transform:`translate(${(t.left-r.left)*.3}px,-60px) scale(1.4)`,offset:.35},{transform:`translate(${t.left-r.left-r.width/2+14}px,${t.top-r.top-r.height/2+14}px) scale(.8)`}],{duration:850,easing:'cubic-bezier(.4,.1,.3,1)'}).onfinish=()=>{s.remove();addCoins(n)}}
 /* fly an emoji or element-clone from one rect to a target rect */
 function flyTo(html,fromR,toR,size,ms=800,css=''){return new Promise(res=>{const s=document.createElement('span');s.innerHTML=html;s.style.cssText=`position:fixed;left:${fromR.left+fromR.width/2-size/2}px;top:${fromR.top+fromR.height/2-size/2}px;width:${size}px;height:${size}px;font-size:${size*.85}px;line-height:${size}px;text-align:center;z-index:999;pointer-events:none;${css}`;document.body.appendChild(s);const dx=toR.left+toR.width/2-(fromR.left+fromR.width/2),dy=toR.top+toR.height/2-(fromR.top+fromR.height/2);A(s,[{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.4}px,${dy*.4-50}px) scale(1.25)`,offset:.4},{transform:`translate(${dx}px,${dy}px) scale(.45)`}],{duration:ms,easing:'cubic-bezier(.4,.1,.3,1)'}).onfinish=()=>{s.remove();res()}})}
-const GAMES={hatch:'Hatch the Egg',shop:'Pet Shop',feed:'Feed the Pet'};
-const UNIT={hatch:'pets hatched',shop:'treats bought',feed:'bowls fed'};
+const GAMES={hatch:'Hatch the Egg',shop:'Pet Shop',feed:'Feed the Pet',wsp:'Which Spelling?',sent:'Type the Sentence'};
+const UNIT={hatch:'pets hatched',shop:'treats bought',feed:'bowls fed',wsp:'words spotted',sent:'sentences typed'};
 function resetGame(name){G.game=name;G.hearts=3;G.coins=0;G.done=0;G.total=0;G.locked=false;G.cur=null;G.hints=0;G.hintUsed=false;G.said={};$('#coinn').textContent=0;renderHearts();setXP();$('#lvl').textContent=LV[G.level];$('#gtitle').textContent=GAMES[name]}
-function start(name){stopVoice();resetGame(name);show('play');({hatch:hatchInit,shop:shopInit,feed:feedInit})[name]()}
+function start(name){stopVoice();resetGame(name);show('play');({hatch:hatchInit,shop:shopInit,feed:feedInit,wsp:wspInit,sent:sentInit})[name]()}
 function finish(win){G.locked=true;const stars=win?(G.hearts>=3?3:2):1;setTimeout(()=>{show('results');$('#resbox').innerHTML=`<span class="eyebrow">${LV[G.level]} · ${GAMES[G.game]}</span><h2>${win?(stars===3?'Perfect run!':'Level complete!'):'Nice try!'}</h2><p class="sub" style="margin:0 auto">${win?'You finished with '+G.hearts+' heart'+(G.hearts>1?'s':'')+' left.':'You ran out of hearts. Have another go!'}</p><div class="stars">${[1,2,3].map(i=>STAR.replace('<svg','<svg class="'+(i<=stars?'on':'')+'" style="animation-delay:'+(i*.25)+'s"')).join('')}</div><div class="stats"><div class="stat">${COIN} ${G.coins} coins</div><div class="stat">${HEART.replace('<svg','<svg style="fill:#ff5d73"')} ${G.hearts} / 3</div><div class="stat">${G.done} / ${G.total} ${UNIT[G.game]}</div></div><div class="btns"><button class="btn btn3d c0" id="again">Play again</button><button class="btn btn3d c1" id="tolobby">Back to lobby</button></div>`;if(win){play('fx/win');ding();confetti();setTimeout(()=>tone(1319,.3,'sine',.06),200)}else{play('fx/t0');buzz()}$('#again').onclick=()=>start(G.game);$('#tolobby').onclick=toLobby},win?1300:1100)}
 function toLobby(){stopVoice();G.locked=true;show('lobby')}
 $('#coinico').innerHTML=COIN;renderHearts();$('#heroPet').innerHTML=PETSVG('');
@@ -377,6 +391,95 @@ document.addEventListener('keydown',e=>{
  if(/^[a-z]$/i.test(e.key)){const i=G.letters.findIndex(l=>!l.used&&l.ch===e.key.toLowerCase());if(i>=0)shopAdd(i);else buzz()}
 });
 
+
+/* ---------- 4. Which Spelling? (Lexi says the word) ---------- */
+const SPDEC={as:['az','es','aas'],bats:['bets','batz','bates','batts'],flat:['flet','flatt','flate','flot'],grab:['grub','grabb','grap','grib'],has:['hes','haz','hass','hus'],plan:['plen','plann','plam','plin'],ran:['ren','rann','rin','rane'],sat:['sut','satt','sate','sot'],map:['mep','mapp','mape','mup'],jam:['jem','jamm','jame','jum'],tap:['tep','tapp','taap','tup'],clap:['clep','clapp','clape','clup'],hand:['hend','handd','hnad','hund'],black:['blak','blac','blakc','bleck'],crab:['crub','crabb','crabe','krab'],flag:['flug','flagg','flage','flig'],snack:['snak','snac','sneck','snacc'],camp:['cemp','campp','kamp','camb']};
+function wspInit(){
+ const sp=shuffle(SPELL),st=shuffle(EXTRA_S),lg=shuffle(EXTRA_L);
+ G.rounds=G.level===0?sp.slice(0,6):G.level===1?shuffle([...sp.slice(0,4),...st.slice(0,3)]):shuffle([...sp.slice(0,3),...lg.slice(0,4)]);
+ G.total=G.rounds.length;
+ stage.innerHTML=`<div class="fb" id="fb"></div><div class="panel glass"><div class="awning"></div><div class="shopTop" id="shopTop"></div><div id="sz"></div></div>`;
+ wspRound();
+}
+function wspRound(){
+ const r=G.rounds[G.done];G.cur=r;G.locked=false;G.hintUsed=false;const w=r.w;
+ const n=[2,3,4][G.level];const opts=shuffle([w,...shuffle(SPDEC[w]).slice(0,n-1)]);
+ $('#shopTop').innerHTML=`${PETSVG(['','v2','v3'][G.done%3])}<div class="bubble" id="want"><span class="em">🔊</span><small>Which spelling?</small></div>`;
+ $('#sz').innerHTML=`<div class="row"><button class="pill" id="hw">${SPK} Hear word</button><button class="pill" id="hs">${SPK} Hear sentence</button></div><div class="bowls" id="bowls">${opts.map((o,i)=>`<button class="bowl btn3d c${(i+1)%6} in" data-y="${o===w?1:0}" data-w="${o}" style="animation-delay:${i*60}ms">${o}</button>`).join('')}</div><div class="counter" id="cnt">Word ${G.done+1} of ${G.total}</div>`;
+ const first=!G.said.wsp;G.said.wsp=1;fbI('wsp',`Word ${G.done+1} of ${G.total}. Listen to the word, then tap the right spelling.`);
+ $('#hw').onclick=()=>sayWord(w);$('#hs').onclick=()=>saySent(w);
+ $('#bowls').onclick=e=>{const b=e.target.closest('.bowl');if(b)wspTap(b)};
+ setTimeout(async()=>{if(G.game!=='wsp'||G.cur!==r)return;if(first)await instr('wsp');if(G.game==='wsp'&&G.cur===r)sayWord(w)},350);
+}
+async function wspTap(b){
+ if(G.locked||G.game!=='wsp'||b.classList.contains('dead'))return;
+ const w=G.cur.w;
+ if(b.dataset.y==='1'){
+  G.locked=true;b.classList.add('sel');$$('#bowls .bowl').forEach(x=>{if(x!==b)x.classList.add('dead')});
+  ding();const rc=b.getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+10,undefined,22);
+  $('#want').querySelector('.em').textContent=G.cur.e;$('#want').querySelector('small').textContent='Yes! '+w;
+  setPet($('#shopTop'),'happy',800);flyCoin(b,G.hintUsed?1:2);saySent(w);
+  fb('Yes! "'+w+'" is spelled that way. '+G.cur.s,'good');
+  G.done++;setXP();await wait(RM?10:1900);
+  if(G.done>=G.total)finish(true);else wspRound();
+ }else{
+  G.locked=true;b.classList.add('no');setPet($('#shopTop'),'yuck',900);buzz();retry();loseHeart();G.hintUsed=true;
+  fb('Hmm, "'+b.dataset.w+'" does not look right. Listen again and try another one.','bad');
+  await wait(RM?10:800);b.classList.remove('no');b.classList.add('dead');
+  if(G.hearts===0){G.locked=true;finish(false)}else G.locked=false;
+ }
+}
+
+/* ---------- 5. Type the Sentence (Lexi reads the sentence) ---------- */
+const wtok=t=>t.replace(/[.,!?;:"]/g,'').trim().split(/\s+/).filter(Boolean);
+function sentInit(){
+ const all=[...SPELL,...EXTRA_S,...EXTRA_L].filter(r=>r.w!=='as');
+ const nw=r=>wtok(r.s).length;
+ let pool=G.level===0?all.filter(r=>nw(r)<=6):G.level===1?all.filter(r=>nw(r)<=8):all;
+ G.rounds=shuffle(pool).slice(0,[4,5,5][G.level]);G.total=G.rounds.length;
+ stage.innerHTML=`<div class="fb" id="fb"></div><div class="panel glass"><div class="awning"></div><div class="shopTop" id="shopTop"></div><div id="sz"></div></div>`;
+ sentRound();
+}
+function sentRound(){
+ const r=G.rounds[G.done];G.cur=r;G.locked=false;G.hintUsed=false;G.tgt=wtok(r.s);
+ $('#shopTop').innerHTML=`${PETSVG(['','v2','v3'][G.done%3])}<div class="bubble" id="want"><span class="em">🔊</span><small>Type what you hear!</small></div>`;
+ const aid=G.level===0?`<div class="skel" id="skel">${G.tgt.map(t=>`<i style="width:${t.length*11}px"></i>`).join('')}</div>`:G.level===1?`<div class="wcnt" id="wcnt">${G.tgt.length} words</div>`:'';
+ $('#sz').innerHTML=`<div class="row"><button class="pill" id="hs">${SPK} Hear sentence</button><button class="pill" id="hint">💡 Hint</button><button class="pill chk" id="chk">✔ Check</button></div>${aid}<input class="tin2" id="tin" type="text" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Type the sentence"><div class="chips" id="chips"></div><div class="counter" id="cnt">Sentence ${G.done+1} of ${G.total}</div>`;
+ const first=!G.said.sent;G.said.sent=1;fbI('sent',`Sentence ${G.done+1} of ${G.total}. Listen, then type the whole sentence.`);
+ $('#hs').onclick=()=>saySent(G.cur.w);$('#hint').onclick=sentHint;$('#chk').onclick=sentCheck;
+ const t=$('#tin');t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sentCheck()}};
+ setTimeout(async()=>{if(G.game!=='sent'||G.cur!==r)return;if(first)await instr('sent');if(G.game==='sent'&&G.cur===r){await saySent(r.w);try{t.focus({preventScroll:true})}catch(e){}}},350);
+}
+async function sentCheck(){
+ if(G.locked||G.game!=='sent')return;const t=$('#tin'),raw=t.value.trim();
+ if(!raw){fb('Type the sentence first, then press Check.');return}
+ G.locked=true;const got=wtok(raw),tg=G.tgt,lc=x=>x.toLowerCase();
+ const marks=tg.map((w,i)=>got[i]!==undefined&&lc(got[i])===lc(w));
+ const extra=got.length>tg.length;
+ let allWords=marks.every(Boolean)&&!extra;
+ let capOk=true,dotOk=true;
+ if(G.level===2){capOk=/^[A-Z]/.test(raw);dotOk=/[.!?]$/.test(raw)}
+ $('#chips').innerHTML=tg.map((w,i)=>marks[i]?`<span class="wchip ok">${got[i]}</span>`:got[i]!==undefined?`<span class="wchip no">${got[i]}</span>`:`<span class="wchip no">?</span>`).join('')+(extra?got.slice(tg.length).map(g=>`<span class="wchip no">${g}</span>`).join(''):'');
+ if(allWords&&capOk&&dotOk){
+  t.disabled=true;ding();const rc=$('#chips').getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+20,undefined,24);
+  setPet($('#shopTop'),'happy',800);flyCoin($('#want'),G.hintUsed?1:2);cheer();
+  fb('Perfect! '+G.cur.s,'good');G.done++;setXP();await wait(RM?10:2000);
+  if(G.done>=G.total)finish(true);else sentRound();
+ }else{
+  buzz();retry();loseHeart();t.classList.add('no');setPet($('#shopTop'),'yuck',900);G.hintUsed=true;
+  fb(allWords?(!capOk?'All the words are right! Now start with a capital letter.':'All the words are right! Now finish with a full stop.'):'Some words need another try. The red ones are not right yet. Listen again if you need to.','bad');
+  await wait(RM?10:800);t.classList.remove('no');
+  if(G.hearts===0){G.locked=true;finish(false)}else{G.locked=false;try{t.focus({preventScroll:true})}catch(e){}}
+ }
+}
+function sentHint(){
+ if(G.locked||G.game!=='sent')return;const t=$('#tin'),tg=G.tgt,got=wtok(t.value);G.hintUsed=true;
+ let k=0;while(k<got.length&&k<tg.length&&got[k].toLowerCase()===tg[k].toLowerCase())k++;
+ if(k>=tg.length){fb('All the words are right. Press Check!');return}
+ const orig=G.cur.s.replace(/[,]/g,'').split(/\s+/);const n=k+1;t.value=orig.slice(0,n).join(' ')+' ';
+ fb('Hint used: the next word is "'+tg[k]+'".');t.focus();
+}
+
 /* ---------- 3. Feed the Pet (reading, silent) ---------- */
 function feedInit(){
  const L=G.level,all=Object.keys(SHORT_A),notA=Object.keys(NOT_A),one=all.filter(w=>!TWO.includes(w));
@@ -417,7 +520,8 @@ async function feedTap(b){
 
 /* ---------- section filter + more-games row ---------- */
 const SEC=new URLSearchParams(location.search).get('g');
-if(SEC==='arcade'||SEC==='spelling'){const keep=SEC==='arcade'?['hatch','feed']:['shop'];$$('.gcard').forEach(c=>{if(!keep.includes(c.dataset.g))c.style.display='none'});$('h1').textContent=SEC==='arcade'?'Pet Park Games':'Pet Park Spelling';$('.eyebrow').textContent='Level B · Short a · '+(SEC==='arcade'?'Reading games':'Spelling games');$('.hero .sub').textContent=SEC==='arcade'?'Two reading games for the short a sound. Read the words yourself, no help from the voice! Earn coins and keep your hearts.':'Listen to Lexi and spell the words to buy treats for your pets. Earn coins and keep your hearts.'}
+if(SEC==='spelling'){LVNOTE[0]='Short lesson words, up to 6 treats. Sentences of 6 words or fewer, with a box for each word.';LVNOTE[1]='Lesson words plus a few new ones. Sentences show how many words to type.';LVNOTE[2]='Longer words and look-alike spellings. Type whole sentences with a capital letter and full stop.';$('#lvnote').textContent=LVNOTE[G.level]}
+if(SEC==='arcade'||SEC==='spelling'){const keep=SEC==='arcade'?['hatch','feed']:['shop','wsp','sent'];$$('.gcard').forEach(c=>{if(!keep.includes(c.dataset.g))c.style.display='none'});$('h1').textContent=SEC==='arcade'?'Pet Park Games':'Pet Park Spelling';$('.eyebrow').textContent='Level B · Short a · '+(SEC==='arcade'?'Reading games':'Spelling games');$('.hero .sub').textContent=SEC==='arcade'?'Two reading games for the short a sound. Read the words yourself, no help from the voice! Earn coins and keep your hearts.':'Three spelling games with the Lexi voice: buy treats by spelling, spot the right spelling and type whole sentences. Earn coins and keep your hearts.'}
 (function(){const q=(SEC==='arcade'||SEC==='spelling')?'?g='+SEC:'';const L=[['Block World','index.html'],['Pet Park','pets.html'],['Obby','obby.html']];const h='<span>More games</span>'+L.map(l=>`<a href="./${l[1]}${q}"${location.pathname.endsWith(l[1])?' class="cur"':''}>${l[0]}</a>`).join('');$('#moreTop').innerHTML=h;})();
 </script>
 </body>
